@@ -1,0 +1,42 @@
+@startgantt
+' 日本語フォントや全体の見た目設定（必要に応じて）
+language ja
+
+' プロジェクトの開始日と非稼働日（土日休み）の設定
+Project starts 2026-12-03
+saturday are closed
+sunday are closed
+
+' 1. 設計フェーズ
+-- 要件定義・設計 --
+[要求分析・要件定義] lasts 2 days
+[ユースケース図・イベントフロー] lasts 2 days
+[外部設計] starts at [要求分析・要件定義]'s end
+[外部設計] lasts 2 days
+[内部設計] starts at [要求分析・要件定義]'s end
+[内部設計] lasts 2 days
+[DB設計] starts at [要求分析・要件定義]'s end
+[DB設計] lasts 2 days
+[画面設計] starts at [要求分析・要件定義]'s end
+[画面設計] lasts 2 days
+
+' 2. 実装フェーズ
+-- 実装 --
+[環境構築] lasts 2 days
+[Python実装] starts at [外部設計]'s end
+[Python実装] lasts 3 days
+[画面UI実装] starts at [画面設計]'s end
+[画面UI実装] lasts 3 days
+[DB実装] starts at [DB設計]'s end
+[DB実装] lasts 3 days
+
+' 色分けの例（完了・遅延・強調など）
+[環境構築] is colored in LightBlue
+
+' 3. テスト・公開
+-- テスト・リリース --
+[結合テスト] lasts 2 days
+[結合テスト] starts at [Python実装]'s end
+[リリース] happens at [結合テスト]'s end
+[リリース] is colored in Coral
+@endgantt
