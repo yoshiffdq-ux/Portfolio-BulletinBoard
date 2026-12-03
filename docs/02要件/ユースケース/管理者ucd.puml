@@ -1,0 +1,23 @@
+@startuml
+left to right direction 
+
+actor :管理者: as ad 
+
+rectangle "掲示板アプリ" {
+
+
+
+usecase "UC-02\nログアウトする" as UC02
+usecase "UC-01\nログインする" as UC01
+
+ }
+
+ad -- UC01
+ad -- UC02
+
+
+
+
+
+
+@enduml
