@@ -30,7 +30,7 @@
 - `feature/4-post-list`：投稿一覧機能
 - `fix/5-login-error`：ログインエラー修正
 
-[GitHubブランチ運用イメージ](./image/ギットイメージ.svg)
+![GitHubブランチ運用イメージ](./image/ギットイメージ.svg)
 
 ## 3. コミットルール
 
