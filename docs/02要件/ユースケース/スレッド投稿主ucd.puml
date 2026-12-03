@@ -1,0 +1,28 @@
+@startuml
+
+left to right direction 
+
+actor :スレッド投稿主: as S
+
+rectangle "掲示板アプリ" {
+usecase "UC-05\nスレッドを削除する" as UC05
+usecase "UC-04\nスレッドを閲覧する" as UC04
+usecase "UC-03\nスレッドを投稿する" as UC03
+usecase "UC-02\nログアウトする" as UC02
+usecase "UC-01\nログインする" as UC01
+
+ }
+
+S -- UC01
+S -- UC02
+S -- UC03
+S -- UC04
+S -- UC05
+
+
+
+
+
+
+
+@enduml
