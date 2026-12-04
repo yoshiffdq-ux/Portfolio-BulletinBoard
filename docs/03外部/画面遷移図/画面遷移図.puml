@@ -14,11 +14,11 @@ viewthr --> logout : ログアウト確認
 logout --> viewthr : ログアウト
 viewthr --> viewres : スレッドのタイトルをクリック
 viewres --> viewthr : スレッド閲覧へ戻るボタンクリック
-thread --> thread : 入力不正もしくは未ログインもしくはレス投稿成功
+thread --> thread : 入力不正もしくは未ログイン
 thread --> viewres : 投稿成功
 viewthr --> delth : スレッド削除(対象を選択)
 delth --> viewthr : スレッド削除成功
-viewres --> viewres : レス入力不正もしくは未ログイン
+viewres --> viewres : レス入力不正もしくは未ログインもしくはレス投稿成功
 viewres --> delres : レス削除(対象を選択)
 delres --> viewres : レス削除成功
 @enduml
