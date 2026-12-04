@@ -1,0 +1,23 @@
+@startuml
+state "SCR-01 ログイン画面" as index
+state "DLG-01 ログアウト確認" as logout
+state "SCR-02 スレッド閲覧画面" as viewthr
+state "SCR-03 スレッド投稿画面" as thread
+state "DLG-02 スレッド削除確認" as delth
+state "SCR-04 レス閲覧画面" as viewres
+state "DLG-03 レス削除確認" as delres
+[*] --> viewthr : スレッド閲覧
+viewthr --> index : ボタンクリック
+index --> viewthr : ログイン成功
+index --> index : 入力不正
+viewthr --> logout : ログアウト確認
+logout --> viewthr : ログアウト
+viewthr --> thread : スレッド内容入力
+thread --> thread : 入力不正
+thread --> viewres : 投稿成功
+viewres --> viewthr : ボタンクリック
+viewthr --> delth : スレッド削除(対象を選択)
+delth --> viewthr : スレッド削除成功
+viewres --> delres : レス削除(対象を選択)
+delres --> viewres : レス削除成功
+@enduml
