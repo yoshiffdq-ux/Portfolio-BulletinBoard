@@ -7,7 +7,7 @@ state "DLG-02 スレッド削除確認" as delth
 state "SCR-04 レス閲覧画面" as viewres
 state "DLG-03 レス削除確認" as delres
 [*] --> viewthr : スレッド閲覧
-viewthr --> index : ボタンクリック
+viewthr --> index : ログインボタンクリック
 index --> viewthr : ログイン成功
 index --> index : 入力不正
 viewthr --> logout : ログアウト確認
@@ -15,7 +15,7 @@ logout --> viewthr : ログアウト
 viewthr --> thread : スレッド内容入力
 thread --> thread : 入力不正
 thread --> viewres : 投稿成功
-viewres --> viewthr : ボタンクリック
+viewres --> viewthr : スレッド一覧へ戻るボタンクリック
 viewthr --> delth : スレッド削除(対象を選択)
 delth --> viewthr : スレッド削除成功
 viewres --> delres : レス削除(対象を選択)
