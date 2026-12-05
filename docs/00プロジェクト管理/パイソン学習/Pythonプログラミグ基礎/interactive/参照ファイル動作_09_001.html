@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python スライス動作確認</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #172b45;
+            font: 16px/1.7 system-ui, sans-serif
+        }
+
+        main {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 24px
+        }
+
+        section {
+            background: white;
+            border: 1px solid #d5deea;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 18px 0
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0
+        }
+
+        h2 {
+            font-size: 19px;
+            margin-top: 0
+        }
+
+        label {
+            display: block;
+            font-weight: bold
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #9aaec4;
+            border-radius: 6px;
+            font: inherit
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0
+        }
+
+        button {
+            background: white;
+            border: 1px solid #91a9c4;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #17477c;
+            cursor: pointer;
+            font: inherit;
+            margin: 4px
+        }
+
+        button:hover {
+            background: #e0efff
+        }
+
+        #cells {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0
+        }
+
+        .cell {
+            text-align: center;
+            min-width: 46px;
+            font-family: monospace
+        }
+
+        .char {
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            border-radius: 5px;
+            font-size: 22px
+        }
+
+        .selected .char {
+            background: #dbeafe;
+            border: 2px solid #2563eb;
+            color: #17477c
+        }
+
+        .idx {
+            font-size: 12px;
+            color: #52657b
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #eef3f8;
+            padding: 14px;
+            border-radius: 6px
+        }
+
+        #result {
+            font-size: 24px;
+            font-weight: bold;
+            overflow-wrap: anywhere
+        }
+
+        .error {
+            color: #b91c1c
+        }
+
+        small {
+            color: #52657b
+        }
+
+        @media(max-width:500px) {
+            main {
+                padding: 12px;
+                margin: 0
+            }
+
+            section {
+                padding: 16px
+            }
+
+            .grid {
+                gap: 6px
+            }
+
+            h1 {
+                font-size: 23px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main><small>第1章 Pythonの基礎 / 1.8 文字列操作</small>
+        <h1>スライスの動作確認</h1>
+        <p>開始位置・終了位置・ステップを変更して、取得される文字と順序を確認する。</p>
+        <section>
+            <h2>1. 入力条件</h2><label for="str">対象文字列</label><input id="str" value="Python" maxlength="200">
+            <div class="grid">
+                <div><label for="start">開始位置</label><input id="start" value="1" placeholder="省略" inputmode="text"></div>
+                <div><label for="end">終了位置</label><input id="end" value="4" placeholder="省略"></div>
+                <div><label for="step">ステップ</label><input id="step" value="1" placeholder="省略"></div>
+            </div><small>空欄は省略を意味する。負の整数も指定できる。</small>
+            <div id="presets"></div>
+        </section>
+        <section>
+            <h2>2. インデックスと取得範囲</h2><small>上段：正のインデックス / 下段：負のインデックス / 青色：取得対象</small>
+            <div id="cells"></div>
+            <p id="order"></p>
+        </section>
+        <section aria-live="polite">
+            <h2>3. Pythonコードと結果</h2>
+            <pre id="code"></pre>
+            <div id="result"></div>
+            <p id="explanation"></p>
+        </section>
+        <section>
+            <h2>4. 基本ルール</h2>
+            <p>開始位置は取得対象に含まれ、終了位置は含まれない。ステップが負の場合は逆方向に取得する。範囲外の位置は調整される。ステップが0の場合はValueErrorとなる。</p>
+            <small>本ツールはJavaScriptによるPythonの文字列スライスのシミュレーションであり、Pythonインタープリターを実行するものではない。文字はUnicodeコードポイント単位で扱う。</small>
+        </section>
+    </main>
+    <script>
+        'use strict';
+        const $ = id => document.getElementById(id);
+        // Pythonのスライスに合わせて、負の位置と省略値を処理する。
+        function sliceIndices(n, start, end, step) {
+            const N = BigInt(n), k = step === null ? 1n : step;
+            if (k === 0n) throw new Error('ValueError: slice step cannot be zero');
+            const neg = k < 0n;
+            function bound(v, def) { if (v === null) return def; if (v < 0n) v += N; const lo = neg ? -1n : 0n, hi = neg ? N - 1n : N; return v < lo ? lo : v > hi ? hi : v; }
+            const a = bound(start, neg ? N - 1n : 0n), b = bound(end, neg ? -1n : N), out = [];
+            for (let i = a; neg ? i > b : i < b; i += k)out.push(Number(i)); return out;
+        }
+        function parse(v) { v = v.trim(); if (v === '') return null; if (!/^[+-]?\d+$/.test(v)) throw new Error('整数または空欄を指定してください。'); return BigInt(v); }
+        function render() {
+            const chars = Array.from($('str').value); let ids = [], error = '', values = []; try { values = ['start', 'end', 'step'].map(id => parse($(id).value)); ids = sliceIndices(chars.length, ...values); } catch (e) { error = e.message; }
+            const cells = $('cells'); cells.replaceChildren(); chars.forEach((c, i) => { const box = document.createElement('div'); box.className = 'cell' + (ids.includes(i) ? ' selected' : ''); for (const [cls, t] of [['idx', i], ['char', c === ' ' ? '␣' : c], ['idx', i - chars.length]]) { const el = document.createElement('div'); el.className = cls; el.textContent = t; box.append(el); } cells.append(box); });
+            const parts = values.map(v => v === null ? '' : String(v)); $('code').textContent = values.length === 3 ? 'text = ' + JSON.stringify($('str').value) + '\nprint(text[' + parts.join(':') + '])' : '入力値を確認してください。'; $('order').textContent = '取得順序：' + (ids.length ? ids.join(' → ') : 'なし'); $('result').className = error ? 'error' : ''; $('result').textContent = error || JSON.stringify(ids.map(i => chars[i]).join('')); $('explanation').textContent = error ? '入力条件を修正してください。' : ids.length + ' コードポイントを取得（引用符は結果の境界を示す）。';
+        }
+        for (const id of ['str', 'start', 'end', 'step']) $(id).addEventListener('input', render);
+        for (const [label, a, b, k] of [['部分取得', '1', '4', '1'], ['全体', '', '', ''], ['1文字飛ばし', '', '', '2'], ['逆順', '', '', '-1'], ['末尾3文字', '-3', '', ''], ['ステップ0', '', '', '0']]) { const button = document.createElement('button'); button.textContent = label; button.addEventListener('click', () => { $('start').value = a; $('end').value = b; $('step').value = k; render(); }); $('presets').append(button); } render();
+    </script>
+</body>
+
+</html>
