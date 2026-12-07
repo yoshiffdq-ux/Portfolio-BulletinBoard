@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+
+    <!-- CSSの読み込み -->
+    <link rel="stylesheet" href="{% static 'css/healthcheck.css' %}">
+
+    <!-- JavaScriptの読み込み -->
+    <script src="{% static 'js/healthcheck.js' %}" defer></script>
+</head>
+
+<body>
+    <h1>{{ title }}</h1>
+    <h2>開発環境 動作確認画面</h2>
+
+    <hr>
+
+    <p>Djangoサーバー：
+        <span class="status-ok">正常</span>
+    </p>
+
+    <p>URLルーティング：
+        <span class="status-ok">正常</span>
+    </p>
+
+    <p>HTMLテンプレート：
+        <span class="status-ok">正常</span>
+    </p>
+
+    <p>CSS：
+        <span class="status-pending">目視確認</span>
+    </p>
+
+    <p>JavaScript：
+        <span id="js-status" class="status-pending">未確認</span>
+    </p>
+
+    <p>PostgreSQL接続：
+        <span class="{{ db_status_class }}">{{ db_status }}</span>
+    </p>
+
+    <hr>
+
+    <p>{{ message }}</p>
+</body>
+
+</html>

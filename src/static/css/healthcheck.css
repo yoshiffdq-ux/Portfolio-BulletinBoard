@@ -1,0 +1,43 @@
+/* 開発環境 動作確認画面 */
+body {
+    font-family: "Meiryo", sans-serif;
+    background-color: #f0f4f8;
+    color: #333333;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+}
+h1 {
+    color: #ffffff;
+    background-color: #263b50;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+h2 {
+    color: #263b50;
+    text-align: center;
+}
+hr {
+    border: none;
+    border-top: 1px solid #cccccc;
+    margin: 20px 0;
+}
+p {
+    background-color: #ffffff;
+    padding: 15px;
+    border-left: 5px solid #3498db;
+    border-radius: 4px;
+}
+.status-ok {
+    color: #198754;
+    font-weight: bold;
+}
+.status-pending {
+    color: #b7791f;
+    font-weight: bold;
+}
+.status-error {
+    color: #dc3545;
+    font-weight: bold;
+}
