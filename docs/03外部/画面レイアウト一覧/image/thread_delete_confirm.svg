@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="sans-serif">
+<rect x="10" y="10" width="940" height="520" fill="#e5e5e5" stroke="#555555"/>
+<rect x="230" y="155" width="500" height="230" rx="4" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="480" y="245" text-anchor="middle" font-size="23" fill="#222222">スレッドを削除しますか</text>
+<rect x="310" y="310" width="150" height="42" rx="3" fill="#eeeeee" stroke="#555555"/>
+<text x="385" y="337" text-anchor="middle" font-size="19" fill="#222222">はい</text>
+<rect x="500" y="310" width="150" height="42" rx="3" fill="#eeeeee" stroke="#555555"/>
+<text x="575" y="337" text-anchor="middle" font-size="19" fill="#222222">いいえ</text>
+</svg>
