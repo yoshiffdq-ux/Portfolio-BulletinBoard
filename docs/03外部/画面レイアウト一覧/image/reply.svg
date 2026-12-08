@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720"><g font-family="sans-serif" fill="#222">
+<rect x="10" y="10" width="940" height="700" fill="white" stroke="#555" rx="0"/>
+<rect x="10" y="10" width="940" height="65" fill="#eee" stroke="#555" rx="0"/>
+<rect x="28" y="25" width="100" height="35" fill="white" stroke="#555" rx="3"/>
+<text x="78" y="49" font-size="18" text-anchor="middle" font-weight="normal">ホーム</text>
+<text x="585" y="49" font-size="18" text-anchor="middle" font-weight="normal">ログインユーザー名</text>
+<rect x="695" y="25" width="105" height="35" fill="white" stroke="#555" rx="3"/>
+<text x="747.5" y="49" font-size="18" text-anchor="middle" font-weight="normal">ログイン</text>
+<rect x="815" y="25" width="117" height="35" fill="white" stroke="#555" rx="3"/>
+<text x="873.5" y="49" font-size="18" text-anchor="middle" font-weight="normal">ログアウト</text>
+<text x="40" y="122" font-size="30" text-anchor="start" font-weight="bold">スレッドタイトル</text>
+<rect x="40" y="145" width="880" height="90" fill="white" stroke="#999" rx="0"/>
+<rect x="40" y="145" width="880" height="34" fill="#eee" stroke="#999" rx="0"/>
+<text x="55" y="168" font-size="16" text-anchor="start" font-weight="normal">1</text>
+<text x="110" y="168" font-size="16" text-anchor="start" font-weight="normal">ユーザー1</text>
+<text x="320" y="168" font-size="15" text-anchor="start" font-weight="normal">YYYY/MM/DD HH:mm</text>
+<rect x="840" y="150" width="65" height="24" fill="white" stroke="#555" rx="2"/>
+<text x="872.5" y="167" font-size="14" text-anchor="middle" font-weight="normal">削除</text>
+<text x="55" y="211" font-size="17" text-anchor="start" font-weight="normal">レス内容 1</text>
+<rect x="40" y="245" width="880" height="90" fill="white" stroke="#999" rx="0"/>
+<rect x="40" y="245" width="880" height="34" fill="#eee" stroke="#999" rx="0"/>
+<text x="55" y="268" font-size="16" text-anchor="start" font-weight="normal">2</text>
+<text x="110" y="268" font-size="16" text-anchor="start" font-weight="normal">ユーザー2</text>
+<text x="320" y="268" font-size="15" text-anchor="start" font-weight="normal">YYYY/MM/DD HH:mm</text>
+<rect x="840" y="250" width="65" height="24" fill="white" stroke="#555" rx="2"/>
+<text x="872.5" y="267" font-size="14" text-anchor="middle" font-weight="normal">削除</text>
+<text x="55" y="311" font-size="17" text-anchor="start" font-weight="normal">レス内容 2</text>
+<rect x="40" y="345" width="880" height="90" fill="white" stroke="#999" rx="0"/>
+<rect x="40" y="345" width="880" height="34" fill="#eee" stroke="#999" rx="0"/>
+<text x="55" y="368" font-size="16" text-anchor="start" font-weight="normal">3</text>
+<text x="110" y="368" font-size="16" text-anchor="start" font-weight="normal">ユーザー3</text>
+<text x="320" y="368" font-size="15" text-anchor="start" font-weight="normal">YYYY/MM/DD HH:mm</text>
+<rect x="840" y="350" width="65" height="24" fill="white" stroke="#555" rx="2"/>
+<text x="872.5" y="367" font-size="14" text-anchor="middle" font-weight="normal">削除</text>
+<text x="55" y="411" font-size="17" text-anchor="start" font-weight="normal">レス内容 3</text>
+<text x="480" y="461" font-size="24" text-anchor="middle" font-weight="normal">⋮</text>
+<line x1="40" y1="480" x2="920" y2="480" stroke="#999"/>
+<text x="40" y="512" font-size="18" text-anchor="start" font-weight="normal">ユーザー名：ログインユーザー名</text>
+<text x="40" y="546" font-size="18" text-anchor="start" font-weight="normal">レス投稿</text>
+<rect x="40" y="558" width="880" height="82" fill="white" stroke="#555" rx="3"/>
+<rect x="760" y="655" width="160" height="38" fill="#eee" stroke="#555" rx="3"/>
+<text x="840" y="680" font-size="18" text-anchor="middle" font-weight="normal">投稿</text>
+</g></svg>

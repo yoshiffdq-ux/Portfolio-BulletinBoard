@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="sans-serif">
+<rect x="10" y="10" width="940" height="520" fill="white" stroke="#555" stroke-width="1.5"/>
+<rect x="10" y="10" width="940" height="65" fill="#eee" stroke="#555" stroke-width="1.5"/>
+<g font-size="18" fill="#222" text-anchor="middle">
+<rect x="28" y="25" width="100" height="35" fill="white" stroke="#555" rx="3"/><text x="78" y="49">ホーム</text>
+<text x="585" y="49">ログインユーザー名</text>
+<rect x="695" y="25" width="105" height="35" fill="white" stroke="#555" rx="3"/><text x="747.5" y="49">ログイン</text>
+<rect x="815" y="25" width="117" height="35" fill="white" stroke="#555" rx="3"/><text x="873.5" y="49">ログアウト</text>
+</g>
+<text x="480" y="185" text-anchor="middle" font-size="40" font-weight="bold" fill="#222">BBS</text>
+<g font-size="20" fill="#222">
+<text x="285" y="251">ID</text><rect x="365" y="222" width="310" height="44" rx="3" fill="white" stroke="#555" stroke-width="1.5"/>
+<text x="285" y="321">PASS</text><rect x="365" y="292" width="310" height="44" rx="3" fill="white" stroke="#555" stroke-width="1.5"/>
+<rect x="390" y="375" width="180" height="45" rx="3" fill="#eee" stroke="#555" stroke-width="1.5"/><text x="480" y="404" text-anchor="middle">ログイン</text>
+</g></svg>

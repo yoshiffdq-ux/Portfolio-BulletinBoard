@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="sans-serif" fill="#222">
+<rect x="10" y="10" width="940" height="520" fill="#fff" stroke="#555" />
+<rect x="10" y="10" width="940" height="65" fill="#eee" stroke="#555" />
+<rect x="28" y="25" width="100" height="35" fill="#eee" stroke="#555" rx="3"/>
+<text x="78.0" y="48.5" font-size="18" text-anchor="middle">ホーム</text>
+<text x="585" y="49" font-size="18" text-anchor="middle">ログインユーザー名</text>
+<rect x="695" y="25" width="105" height="35" fill="#eee" stroke="#555" rx="3"/>
+<text x="747.5" y="48.5" font-size="18" text-anchor="middle">ログイン</text>
+<rect x="815" y="25" width="117" height="35" fill="#eee" stroke="#555" rx="3"/>
+<text x="873.5" y="48.5" font-size="18" text-anchor="middle">ログアウト</text>
+<rect x="10" y="75" width="205" height="455" fill="#f5f5f5" stroke="#555" />
+<text x="112" y="109" font-size="20" text-anchor="middle" font-weight="bold">メニュー</text>
+<rect x="27" y="130" width="171" height="305" fill="#fff" stroke="#999" stroke-dasharray="6 4"/>
+<rect x="27" y="465" width="171" height="43" fill="#eee" stroke="#555" rx="3"/>
+<text x="112.5" y="493" font-size="18" text-anchor="middle">投稿</text>
+<rect x="235" y="95" width="695" height="63" fill="#fff" stroke="#999" />
+<text x="250" y="132" font-size="17" text-decoration="underline">スレッドタイトル 1</text>
+<text x="540" y="132" font-size="15" >ユーザー1</text>
+<text x="675" y="132" font-size="14" >YYYY/MM/DD HH:mm</text>
+<rect x="855" y="111" width="60" height="31" fill="#eee" stroke="#555" rx="3"/>
+<text x="885.0" y="132" font-size="18" text-anchor="middle">削除</text>
+<rect x="235" y="158" width="695" height="63" fill="#fff" stroke="#999" />
+<text x="250" y="195" font-size="17" text-decoration="underline">スレッドタイトル 2</text>
+<text x="540" y="195" font-size="15" >ユーザー2</text>
+<text x="675" y="195" font-size="14" >YYYY/MM/DD HH:mm</text>
+<rect x="855" y="174" width="60" height="31" fill="#eee" stroke="#555" rx="3"/>
+<text x="885.0" y="195" font-size="18" text-anchor="middle">削除</text>
+<rect x="235" y="221" width="695" height="63" fill="#fff" stroke="#999" />
+<text x="250" y="258" font-size="17" text-decoration="underline">スレッドタイトル 3</text>
+<text x="540" y="258" font-size="15" >ユーザー3</text>
+<text x="675" y="258" font-size="14" >YYYY/MM/DD HH:mm</text>
+<rect x="855" y="237" width="60" height="31" fill="#eee" stroke="#555" rx="3"/>
+<text x="885.0" y="258" font-size="18" text-anchor="middle">削除</text>
+<rect x="235" y="284" width="695" height="63" fill="#fff" stroke="#999" />
+<text x="250" y="321" font-size="17" text-decoration="underline">スレッドタイトル 4</text>
+<text x="540" y="321" font-size="15" >ユーザー4</text>
+<text x="675" y="321" font-size="14" >YYYY/MM/DD HH:mm</text>
+<rect x="855" y="300" width="60" height="31" fill="#eee" stroke="#555" rx="3"/>
+<text x="885.0" y="321" font-size="18" text-anchor="middle">削除</text>
+<rect x="235" y="347" width="695" height="63" fill="#fff" stroke="#999" />
+<text x="250" y="384" font-size="17" text-decoration="underline">スレッドタイトル 5</text>
+<text x="540" y="384" font-size="15" >ユーザー5</text>
+<text x="675" y="384" font-size="14" >YYYY/MM/DD HH:mm</text>
+<rect x="855" y="363" width="60" height="31" fill="#eee" stroke="#555" rx="3"/>
+<text x="885.0" y="384" font-size="18" text-anchor="middle">削除</text>
+<path d="M525 95 V410" stroke="#999"/>
+<path d="M665 95 V410" stroke="#999"/>
+<path d="M840 95 V410" stroke="#999"/>
+</svg>
