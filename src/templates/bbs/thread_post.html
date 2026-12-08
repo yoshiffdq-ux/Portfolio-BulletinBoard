@@ -1,1 +1,43 @@
-<h1>スレッド投稿画面</h1>
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>スレッド投稿画面</h2>
+ <h1>新規スレッド作成</h1>
+
+    <form action="#" method="post">
+        
+        <!-- 1. スレッドのタイトル入力箇所 -->
+        <div class="form-group">
+            <label for="thread-title">スレッドのタイトル</label>
+            <input type="text" id="thread-title" name="title" placeholder="タイトルを入力してください" required>
+        </div>
+
+        <!-- 2. 投稿日時の表示箇所（後でJSPを使って現在時刻に置き換える） -->
+        <div class="post-time-area">
+            <strong>投稿日時：</strong> <span>2026/12/08 15:00（仮表示）</span>
+        </div>
+
+        <!-- 3. スレッドの本文入力箇所 -->
+        <div class="form-group">
+            <label for="thread-body">本文</label>
+            <textarea id="thread-body" name="body" rows="15" placeholder="本文を入力してください" required></textarea>
+        </div>
+
+        <!-- 投稿ボタン -->
+        <div>
+            <a href="reply.html">
+                <button type="button">キャンセル</button>
+            </a>
+            <button type="submit">スレッドを投稿する</button>
+        </div>
+
+    </form>
+
+</body>
+</html>
+    
