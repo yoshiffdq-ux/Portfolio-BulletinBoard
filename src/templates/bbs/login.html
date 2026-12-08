@@ -1,1 +1,40 @@
-<h1>ログイン画面</h1>
+<!-- CSS&JSを入れたStaticのload -->
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="initial-scale=1, width=device-width"> 
+        <title>ログイン</title>
+        <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    </head>
+    <body>
+        <div class="login-container">
+            <h1>ログイン情報入力</h1>
+
+            <!-- DLG表示にするかもしれない処理、一応書いた -->
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            <form method="post">
+
+                <!-- DjangoのCSRF対策なるものらしい -->
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <lable for="id">ID</lable>
+                    <input type="text" id="id" name="id" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pass">パスワード</label>
+                    <input type="password" id="pass" name="pass" required>
+                </div>
+
+            <button type="submit">ログイン</button>
+        </form>
+    </div>
+</body>
+</html>
