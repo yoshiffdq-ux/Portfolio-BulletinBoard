@@ -1,24 +1,38 @@
-"""
-URL configuration for config project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
-from django.contrib import admin
-from django.urls import path, include
+from django.urls import path
+from bbs import views
 
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('healthcheck.urls')),
+    # テスト用遷移ページ
+    path("test/", views.test, name="test"),
+
+    # ログイン画面
+    path("login/", views.login, name="login"),
+
+    # ログインエラーダイアログ
+    path("login/error/", views.login_error, name="login_error"),
+
+    # ログアウト確認ダイアログ
+    path("logout/confirm/", views.logout_confirm, name="logout_confirm"),
+
+    # スレッド閲覧画面
+    path("thread/", views.thread, name="thread"),
+
+    # スレッド投稿画面
+    path("thread/post/", views.thread_post, name="thread_post"),
+
+    # スレッド投稿確認ダイアログ
+    path("thread/post/confirm/", views.thread_post_confirm, name="thread_post_confirm"),
+
+    # スレッド投稿エラーダイアログ
+    path("thread/post/error/", views.thread_post_error, name="thread_post_error"),
+
+    # レス一覧画面
+    path("reply/", views.reply, name="reply"),
+
+    # レス投稿確認ダイアログ
+    path("reply/post/confirm/", views.reply_post_confirm, name="reply_post_confirm"),
+
+    # レス投稿エラーダイアログ
+    path("reply/post/error/", views.reply_post_error, name="reply_post_error"),
 ]
