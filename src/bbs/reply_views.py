@@ -29,11 +29,14 @@ def reply(request, thread_id):
         thread=thread
     ).order_by("number")
 
-    # 検索結果の返却
-    return render(request, "bbs/reply.html",{
+    # contextに入れてまとめて渡す
+    context = {
         "thread" : thread,
         "replies" : replies,
         "login_user" : login_user,
-    })
+    }
+
+    # 検索結果の返却
+    return render(request, "bbs/reply.html", context)
 
 # return render(request, "bbs/thread.html")
