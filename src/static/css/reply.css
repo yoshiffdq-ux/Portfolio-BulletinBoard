@@ -1,0 +1,165 @@
+/* 全体 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background-color: #f3f5f8;
+    color: #333;
+    font-family: "Meiryo", "Yu Gothic", sans-serif;
+}
+
+/* メインコンテナ */
+.login-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* スレッド情報 */
+.thread-info {
+    padding: 25px;
+    margin-bottom: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e0e5eb;
+}
+
+.thread-info h2 {
+    margin: 0 0 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5edf5;
+    color: #245b8f;
+    font-size: 24px;
+}
+
+.thread-info p {
+    margin: 8px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* レス一覧 */
+.reply-list {
+    margin-bottom: 30px;
+}
+
+.reply-item {
+    padding: 20px;
+    margin-bottom: 12px;
+    background-color: #ffffff;
+    border: 1px solid #e0e5eb;
+    border-radius: 8px;
+}
+
+.reply-number {
+    margin: 0 0 10px;
+    color: #245b8f;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.reply-user {
+    margin: 0 0 12px;
+    color: #777;
+    font-size: 13px;
+}
+
+.reply-body {
+    margin: 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* 投稿フォーム */
+.post-container {
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #e0e5eb;
+    border-radius: 10px;
+}
+
+.post-container h2 {
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e5edf5;
+    color: #245b8f;
+    font-size: 20px;
+}
+
+.login-user {
+    margin-bottom: 12px;
+    color: #555;
+    font-size: 14px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccd5df;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #4688c7;
+    box-shadow: 0 0 0 3px rgba(70, 136, 199, 0.15);
+}
+
+/* 投稿ボタン */
+button {
+    padding: 10px 28px;
+    border: none;
+    border-radius: 6px;
+    background-color: #3478b9;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #245b8f;
+}
+
+/* 未ログイン時 */
+.login-message {
+    color: #666;
+    font-size: 14px;
+}
+
+.login-message a {
+    color: #3478b9;
+    text-decoration: none;
+}
+
+.login-message a:hover {
+    text-decoration: underline;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .thread-info,
+    .post-container {
+        padding: 18px;
+    }
+
+    .thread-info h2 {
+        font-size: 20px;
+    }
+
+    .reply-item {
+        padding: 15px;
+    }
+}

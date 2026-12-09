@@ -1,7 +1,6 @@
 from django.urls import path
 from bbs import views
-from bbs import login_views
-from bbs import logout_views
+from bbs import login_views, logout_views, reply_views
 from django.contrib import admin
 
 urlpatterns = [
@@ -33,8 +32,8 @@ urlpatterns = [
     # スレッド投稿エラーダイアログ
     path("thread/post/error/", views.thread_post_error, name="thread_post_error"),
 
-    # レス一覧画面
-    path("reply/", views.reply, name="reply"),
+    # レス一覧画面(スレッドのUUIDを取得)
+    path("reply/<uuid:thread_id>/", reply_views.reply, name="reply"),
 
     # レス投稿確認ダイアログ
     path("reply/post/confirm/", views.reply_post_confirm, name="reply_post_confirm"),

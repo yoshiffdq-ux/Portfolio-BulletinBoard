@@ -1,1 +1,66 @@
-<h1>レス一覧画面</h1>
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="initial-scale=1, width=device-width"> 
+        <title>レス一覧</title>
+        <link rel="stylesheet" href="{% static 'css/reply.css' %}">
+    </head>
+    <body>
+        <div class="login-container">
+
+            <!-- スレッド情報 -->
+            <div class="thread-info">
+                <h2>{{ thread.title }}</h2>
+                <p>投稿者：{{ thread.user.name }}</p>
+                <p>投稿日：{{ thread.created_dtm }}</p>
+            </div>
+
+            <!-- レス一覧 -->
+            <div class="reply-list">
+                {% for reply in replies %}
+
+                    <p class="reply-number">
+                        レス番号：{{ reply.number }} 
+                    </p>
+                    <p class="reply-user">
+                        投稿者：{{ reply.user.name }} 
+                    </p>
+                    <p class="reply-body">
+                        本文：{{ reply.body }}
+                    </p>
+
+                {% endfor %}    
+            </div>
+            
+            <!-- レス投稿画面 -->
+            <div class="post-container">
+                <h2>レスを投稿する</h2>
+
+                <!-- ログインユーザーの判定と名前の自動入力 -->
+                {% if login_user %}
+                    <p class="login-user">
+                        投稿者：{{ login_user.name}} 
+                    </p>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <textarea name="body" 
+                                  placeholder="本文を入力してください"
+                                  required>
+                        </textarea>
+                        <button type="submit">投稿</button>
+                    </form>
+
+                {% else %}
+                    <p class="login-message">
+                        レス投稿にはログインが必要です。
+                    </p>
+                    <a href="{% url 'login' %}">ログイン</a>
+                {% endif %}
+            </div>
+        </div>
+    </body>
+</html>
