@@ -1,11 +1,15 @@
 from django.urls import path
 from bbs import views
 from bbs import login_views
+from bbs import logout_views
 from django.contrib import admin
 
 urlpatterns = [
     # テスト用遷移ページ
     path("test/", views.test, name="test"),
+
+    # ログアウト処理（実装）
+    path("logout/", logout_views.logout, name="logout"),
 
     # ログイン画面(実装して書き換えました)
     path("admin/", admin.site.urls),

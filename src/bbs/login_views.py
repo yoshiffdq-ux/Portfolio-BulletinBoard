@@ -27,12 +27,10 @@ def login(request):
 
             # セッションにログイン情報を保持
             request.session["user_id"] = user.user_id
-            request.session["user_name"] = user.user_name
+            request.session["user_name"] = user.name
 
             # スレッド閲覧画面へ遷移
-            return render(request, "thread.html", {
-                "user": user,
-            })
+            return redirect("thread")
 
         # ヒットしなければエラーメッセージを返す
         return render(request, "bbs/login.html", {
