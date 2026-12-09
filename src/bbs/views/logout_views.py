@@ -10,7 +10,7 @@ def logout(request):
         request.session.flush()
 
         # スレッド閲覧画面にリダイレクト
-        return redirect("thread.html")
+        return redirect("thread")
 
     #getメソッドの場合は元の画面に戻る
     return render(request, "logout_confirm.html")

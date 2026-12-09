@@ -18,8 +18,8 @@ def reply(request, thread_id):
         "user"
     ).filter(
         # テスト: Thread のUUIDベタ打ちで任意のデータ表示(後で消す)
-        thread_id="00000002-0000-4000-8000-000000000001"
-        # thread_id=thread_id
+        # thread_id="00000002-0000-4000-8000-000000000001"
+        thread_id=thread_id
     ).first()
 
     # スレッドID（thread）で検索してnumber順にORDER_BY
