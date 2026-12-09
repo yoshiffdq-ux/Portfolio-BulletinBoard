@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .models import Thread
+from ..models import Thread
 
 
 # テスト用遷移ページ
@@ -14,12 +14,14 @@ def login(request):
 
 # ログインエラーダイアログ
 def login_error(request):
-    return render(request, "bbs/dialogs/login_error.html")
+    context={"error_message": "ログインできませんでした。 ID・パスワードをご確認ください。"}
+    return render(request, "bbs/dialogs/login_error.html", context)
 
 
 # ログアウト確認ダイアログ
 def logout_confirm(request):
-    return render(request, "bbs/dialogs/logout_confirm.html")
+    context={"error_message": "ログアウトしますか？"}
+    return render(request, "bbs/dialogs/logout_confirm.html", context)
 
 def thread(request):
 
@@ -62,14 +64,16 @@ def thread(request):
 
     return render(request, "bbs/thread.html", context)
 
-# スレッド投稿画面
+# スレッド削除確認ダイアログ
+def thread_delete_confirm(request):
+    context={"error_message": "スレッドを削除しますか？"}
+    return render(request, "bbs/dialogs/thread_delete_confirm.html", context)
+
+
+# スレッド投稿エラーダイアログ
 def thread_post(request):
-    return render(request, "bbs/thread_post.html")
+    return render(request, "bbs/dialogs/thread_post.html")
 
-
-# スレッド投稿確認ダイアログ
-def thread_post_confirm(request):
-    return render(request, "bbs/dialogs/thread_post_confirm.html")
 
 
 # スレッド投稿エラーダイアログ
@@ -82,11 +86,13 @@ def reply(request):
     return render(request, "bbs/reply.html")
 
 
-# レス投稿確認ダイアログ
-def reply_post_confirm(request):
-    return render(request, "bbs/dialogs/reply_post_confirm.html")
+# レス削除確認ダイアログ
+def reply_delete_confirm(request):
+    context={"error_message": "レスを削除しますか？"}
+    return render(request, "bbs/dialogs/reply_delete_confirm.html", context)
 
 
 # レス投稿エラーダイアログ
 def reply_post_error(request):
-    return render(request, "bbs/dialogs/reply_post_error.html")
+    context={"error_message": "レスの投稿に失敗しました。"}
+    return render(request, "bbs/dialogs/reply_post_error.html", context)
