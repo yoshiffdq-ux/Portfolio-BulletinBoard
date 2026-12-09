@@ -1,51 +1,77 @@
 <!DOCTYPE html>
 <!-- ボタンなどの配置レイアウトやデザイン等については今後CSSやJSPにて整備する-->
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>スレッド閲覧画面</title>
 </head>
+
 <body>
-<!-- ヘッダー -->
-<header>
-    <nav>
-        <a href="thread.html">
-        　<button>ホーム</button>
-        </a>
-        <a href="login.html">
-            <button>ログイン</button>
-        </a>
-        <button onclick="logout()">ログアウト</button>          
-    </nav>
-</header> 
-  <!-- 左メニューとメイン -->
-   <div class="container">
-<!-- 左側メニュー -->
-    <aside>
-        <h2>スレッドのテーマ</h2>
-        <nav class="side-menu">
-            <a href="thread_post.html">
-                <button>スレッドを投稿する</button>
+    <!-- ヘッダー -->
+    <header>
+        <nav>
+            <a href="thread.html">
+                　<button>ホーム</button>
             </a>
-        </nav>  
-    </aside>
-<!-- メイン(スレッド閲覧) -->
-<main>
-    <h2>スレッドを見る</h2>
-<div class="thread-list" id="threadList">
-    <!--取得したスレッドタイトルをここに表示-->
-    <div class="thread-item">
-        <!--スレッドタイトルクリックで詳細に遷移-->
-        <a href="reply.html" class="thread-title">スレッドタイトル</a>
-        <!--削除ボタン-->
-        <button type="button" class="delete-button">削除</button>
-    </div>
+            <!--ログインユーザー表示-->
+            <p>{{ login_user_name }}</p>
+            <a href="login.html">
+                <button>ログイン</button>
+            </a>
+            <button onclick="logout()">ログアウト</button>
+        </nav>
+    </header>
+    <!-- 左メニューとメイン -->
+    <div class="container">
+        <!-- 左側メニュー -->
+        <aside>
+            <h2>スレッドのテーマ</h2>
+            <nav class="side-menu">
+                <a href="thread_post.html">
+                    <button>スレッドを投稿する</button>
+                </a>
+            </nav>
+        </aside>
+        <!-- メイン(スレッド閲覧) -->
+        <main>
+            <div class="thread-list" id="threadList">
 
-    
-</div>
+                {% for thread in threads %}
+                <div class="thread-item">
 
-</main>
+                    <!-- レス一覧画面への遷移 -->
+                    <!-- スレッドからレスへの移動の際にURLに遷移スレッド名を記載する
+                      　　遷移スレッド先ではURLからIDを取り出す
+                    -->
+
+                    <a href="/reply/{{ thread.thread_id }}" class="thread-title">
+                        {{ thread.title }}
+                    </a>
+
+                    <!-- 投稿者名 -->
+                    <span class="thread-user">{{ thread.user.name }}</span>
+
+                    <!-- 投稿日時 -->
+                    <span class="thread-date">{{ thread.created_dtm }}</span>
+
+                    <!-- 削除ボタン -->
+                    <!--削除先がきまってないので、あとで変える-->
+                    <form action="/thread/delete" method="POST">
+                        {% csrf_token %}
+                        <!--削除先にIDを持たせる-->
+                        <button type="submit" name="thread_id" value="{{ thread.thread_id }}" class="delete-button">
+                            削除
+                        </button>
+                    </form>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </main>
 </body>
-</html>
 
+</html>
