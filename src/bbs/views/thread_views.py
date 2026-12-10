@@ -1,10 +1,11 @@
 from django.shortcuts import render
-from .models import Thread
+from ..models import Thread
 
 # スレッド一覧画面
 def thread(request):
 
     # ログインユーザーのセッション情報を取得
+    user_id = request.session.get("user_id")
     login_user_name = request.session.get("user_name")
 
     # スレッド一覧表示
@@ -22,8 +23,10 @@ def thread(request):
         "-created_dtm"
     )
 
+    # contextにまとめて入れて渡す
     context = {
         "threads" : threads,
+        "user_id" : user_id,
         "login_user_name" : login_user_name,
     }
 

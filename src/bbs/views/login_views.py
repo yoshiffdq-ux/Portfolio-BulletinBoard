@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .models import User
+from ..models import User
 
 
 # Httpリクエストを引数に取る関数の定義

@@ -1,0 +1,247 @@
+
+/* ==============================
+   全体設定
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    background-color: #f3f5f8;
+    color: #333;
+}
+
+
+/* ==============================
+   ヘッダー
+============================== */
+
+header {
+    width: 100%;
+    background-color: #24364b;
+    color: #ffffff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+header p {
+    margin-left: auto;
+    font-size: 14px;
+}
+
+/* ヘッダー内リンク */
+
+header a {
+    text-decoration: none;
+}
+
+/* ==============================
+   ボタン共通設定
+============================== */
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 9px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* ホーム・ログイン・ログアウト */
+
+header button {
+    background-color: #ffffff;
+    color: #24364b;
+}
+
+header button:hover {
+    background-color: #dce5ef;
+}
+
+/* ==============================
+   メインレイアウト
+============================== */
+
+.container {
+    display: flex;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* ==============================
+   左側メニュー
+============================== */
+
+aside {
+    width: 230px;
+    min-width: 230px;
+    height: fit-content;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+aside h2 {
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e5eaf0;
+    font-size: 18px;
+    color: #24364b;
+}
+
+.side-menu {
+    margin-top: 20px;
+}
+
+.side-menu button {
+    width: 100%;
+    background-color: #3478b9;
+    color: #ffffff;
+}
+
+.side-menu button:hover {
+    background-color: #245b8f;
+}
+
+/* ==============================
+   メインコンテンツ
+============================== */
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* スレッド一覧 */
+
+.thread-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 個別スレッド */
+
+.thread-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* スレッドタイトル */
+
+.thread-title {
+    flex: 1;
+    min-width: 0;
+    color: #245b8f;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.thread-title:hover {
+    color: #3478b9;
+    text-decoration: underline;
+}
+
+/* 投稿者名 */
+
+.thread-user {
+    min-width: 90px;
+    color: #555555;
+    font-size: 13px;
+}
+
+/* 投稿日時 */
+
+.thread-date {
+    min-width: 150px;
+    color: #888888;
+    font-size: 12px;
+}
+
+/* ==============================
+   削除ボタン
+============================== */
+
+.thread-item form {
+    margin: 0;
+}
+
+.delete-button {
+    background-color: #d9534f;
+    color: #ffffff;
+    padding: 7px 14px;
+}
+
+.delete-button:hover {
+    background-color: #b52b27;
+}
+
+/* ==============================
+   スマートフォン対応
+============================== */
+
+@media screen and (max-width: 768px) {
+
+    header {
+        padding: 12px 15px;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    header p {
+        margin-left: 0;
+    }
+
+    .container {
+        flex-direction: column;
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    aside {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .thread-item {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .thread-title {
+        flex-basis: 100%;
+    }
+
+    .thread-user,
+    .thread-date {
+        min-width: auto;
+    }
+
+    .thread-item form {
+        margin-left: auto;
+    }
+}
