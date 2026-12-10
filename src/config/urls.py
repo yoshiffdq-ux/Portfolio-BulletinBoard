@@ -1,6 +1,15 @@
 from django.urls import path
+from django.contrib import admin
+
 from bbs.views import views
-from bbs.views import login_views, logout_views, reply_views, thread_views
+from bbs.views import login_views
+from bbs.views import logout_views
+from bbs.views import thread_views
+from bbs.views import thread_post_views
+from bbs.views import thread_delete_views
+from bbs.views import reply_views
+from bbs.views import reply_post_views
+from bbs.views import reply_delete_views
 from django.contrib import admin
 
 urlpatterns = [
@@ -24,10 +33,10 @@ urlpatterns = [
     path("thread/", thread_views.thread, name="thread"),
 
     # スレッド投稿画面
-    path("thread/post/", views.thread_post, name="thread_post"),
+    path("thread/post/", thread_post_views.thread_post, name="thread_post"),
 
-    # スレッド投稿確認ダイアログ★views.pyにメソッド未定義でエラーになるので一時的にコメントアウト）
-    # path("thread/post/confirm/", views.thread_post_confirm, name="thread_post_confirm"),
+    # スレッド削除確認ダイアログ（表示確認）
+    path("thread/delete/confirm/", views.thread_delete_confirm, name="thread_delete_confirm"),
 
     # スレッド投稿エラーダイアログ
     path("thread/post/error/", views.thread_post_error, name="thread_post_error"),
@@ -35,8 +44,8 @@ urlpatterns = [
     # レス一覧画面(スレッドのUUIDを取得)
     path("reply/<uuid:thread_id>/", reply_views.reply, name="reply"),
 
-    # レス投稿確認ダイアログ（post -> delete に修正）
-    path("reply/delete/confirm/", views.reply_delete_confirm, name="reply_post_confirm"),
+    # レス削除確認ダイアログ（表示確認）
+    path("reply/delete/confirm/", views.reply_delete_confirm, name="reply_delete_confirm"),
 
     # レス投稿エラーダイアログ
     path("reply/post/error/", views.reply_post_error, name="reply_post_error"),
