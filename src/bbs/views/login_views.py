@@ -17,7 +17,8 @@ def login(request):
 
             # 入力された情報と一致するユーザーの検索
             user_id=user_id,
-            password_hash=password
+            password_hash=password,
+            is_deleted=False
 
         # .firstで検索結果の最初の1ヒットを取得
         ).first()

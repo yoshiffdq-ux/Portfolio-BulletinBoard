@@ -1,28 +1,49 @@
+<!-- cssのload -->
+{% load static %}
+
 <!DOCTYPE html>
-<!-- ボタンなどの配置レイアウトやデザイン等については今後CSSやJSPにて整備する-->
 <html lang="ja">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/thread.css' %}">
     <title>スレッド閲覧画面</title>
 </head>
 
 <body>
-    <!-- ヘッダー -->
+    <!-- ログイン＆アウトのボタンのON/OFFをif文で分岐
+         スレッド新規投稿ボタンも同様にログイン状態でのみ出現します -->
     <header>
         <nav>
-            <a href="thread.html">
+            <!-- 現段階ではHOMEページの定義がされていないため、
+                thread.html に遷移でUI上は何も変化がないです -->
+            <a href="{% url 'thread' %}">
                 　<button>ホーム</button>
             </a>
-            <!--ログインユーザー表示-->
-            <p>{{ login_user_name }}</p>
-            <a href="login.html">
-                <button>ログイン</button>
-            </a>
-            <button onclick="logout()">ログアウト</button>
+
+            <!-- ログインユーザー判定
+                ログイン中なら名前とログアウトボタンを表示-->
+             {% if user_id %}
+                <p>こんにちは！{{ login_user_name }} さん</p>
+    
+            <!-- ログアウト処理
+                現段階でログアウト → ログインへの遷移はテストOK
+                DLGを噛ませる場合別途追記が必要 -->
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">ログアウト</button>
+            </form>
+
+            <!-- 未ログインならログインボタンを表示 -->
+            {% else %}
+                <a href="{% url 'login' %}">
+                    <button>ログイン</button>
+                </a>
+            {% endif %}
         </nav>
     </header>
+    
     <!-- 左メニューとメイン -->
     <div class="container">
         <!-- 左側メニュー -->
@@ -30,13 +51,15 @@
             <h2>スレッドのテーマ</h2>
             <nav class="side-menu">
 
-                    <form action="/thread/post" method="POST">
+                <!-- ログインユーザーのみ投稿できる機能 -->
+                 {% if user_id %}
+                    <form 
+                        action="{% url 'thread_post' %}"
+                        method="post" >
                         {% csrf_token %}
-                        <!--投稿先にIDを持たせる-->
-                        <button type="submit" name="thread_id" value="{{ thread.thread_id }}" class="thread-post-button">
-                            スレッド投稿
-                        </button>
+                        <button>スレッドを投稿する</button>
                     </form>
+                 {% endif %}
             </nav>
         </aside>
         <!-- メイン(スレッド閲覧) -->
@@ -66,7 +89,10 @@
                     <form action="/thread/delete" method="POST">
                         {% csrf_token %}
                         <!--削除先にIDを持たせる-->
-                        <button type="submit" name="thread_id" value="{{ thread.thread_id }}" class="delete-button">
+                        <button type="submit" 
+                                name="thread_id" 
+                                value="{{ thread.thread_id }}" 
+                                class="delete-button">
                             削除
                         </button>
                     </form>
