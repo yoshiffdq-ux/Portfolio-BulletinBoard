@@ -25,7 +25,8 @@ def login(request):
 
         # もしuserがヒットすれば
         if user:
-
+            # セッションキーの再生成
+            request.session.cycle_key()
             # セッションにログイン情報を保持
             request.session["user_id"] = user.user_id
             request.session["user_name"] = user.name

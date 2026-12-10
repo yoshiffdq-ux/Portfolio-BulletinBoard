@@ -146,3 +146,14 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# セッション管理方式
+SESSION_ENGINE = "django.contrib.sessions.backends.cache"
+
+# キャッシュ設定
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "bbs-session-cache",
+    }
+}
