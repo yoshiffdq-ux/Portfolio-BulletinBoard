@@ -15,17 +15,18 @@
         <li><a href="{% url 'login' %}">ログイン画面</a></li>
         <li><a href="{% url 'thread' %}">スレッド閲覧画面</a></li>
         <li><a href="{% url 'thread_post' %}">スレッド投稿画面</a></li>
-   </ul>
+        <li><a href="{% url 'reply' thread_id='00000002-0000-4000-8000-000000000001' %}">レス一覧画面（テスト用UUID）</a></li>
+    </ul>
 
-    <!-- ダイアログ遷移 -->
+    <!-- ダイアログ遷移（表示確認のみ） -->
     <h2>ダイアログ一覧</h2>
 
     <ul>
         <li><a href="{% url 'login_error' %}">ログインエラーダイアログ</a></li>
         <li><a href="{% url 'logout_confirm' %}">ログアウト確認ダイアログ</a></li>
-        <li><a href="{% url 'thread_post_confirm' %}">スレッド投稿確認ダイアログ</a></li>
+        <li><a href="{% url 'thread_delete_confirm' %}">スレッド削除確認ダイアログ</a></li>
         <li><a href="{% url 'thread_post_error' %}">スレッド投稿エラーダイアログ</a></li>
-        <li><a href="{% url 'reply_post_confirm' %}">レス投稿確認ダイアログ</a></li>
+        <li><a href="{% url 'reply_delete_confirm' %}">レス削除確認ダイアログ</a></li>
         <li><a href="{% url 'reply_post_error' %}">レス投稿エラーダイアログ</a></li>
     </ul>
 
