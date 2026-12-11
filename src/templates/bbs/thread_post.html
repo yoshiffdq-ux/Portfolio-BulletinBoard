@@ -8,7 +8,7 @@
 <body>
   
     <!-- 確認用ファイルにアクションかけてます -->
-<form action="/thread/post/check/" method="post">
+<form action="{% url 'thread_post' %}" method="post">
     
     
     {% csrf_token %}
@@ -24,10 +24,9 @@
     </div>
 
     
-    <button type="submit" name="thread_id" value="{{ thread.thread_id }}" class="thread-post-button">
+    <button type="submit" class="thread-post-button">
         スレッド投稿
-    </button>
+    </button>   
 </form>
 </body>
 </html>
-
