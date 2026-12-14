@@ -1,6 +1,9 @@
 from django.shortcuts import render
 from ..models import Thread
 
+# DBの特定のカラムを参照するImport
+from django.db.models import F
+
 # スレッド一覧画面
 def thread(request):
 
@@ -18,9 +21,11 @@ def thread(request):
     ).filter(
         is_deleted=False
 
-    # DESC created_dtm（降順・新しい順）でソート
+    # created_dtm -> updated_dtm に書き換え
+    # updated_dtmを参照し、降順に並び替える、ただしNULLを最後に配置＝Trueとする
+    # 仕様上NULLを先頭に持ってくるらしいので、これの処理
     ).order_by(
-        "-created_dtm"
+        F("updated_dtm").desc(nulls_last=True)
     )
 
     # contextにまとめて入れて渡す

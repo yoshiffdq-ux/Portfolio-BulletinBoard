@@ -1,1 +1,10 @@
 <h1>レス投稿確認ダイアログ</h1>
+<p>以下の内容でレス投稿をします</p>
+<p>レス内容：{{ body }}</p>
+
+<form action="{% url 'reply_post_confirm' thread_id %}"
+      method="post">
+      {% csrf_token %}
+      <input type="hidden" name="body" value="{{ body }}">
+      <button type="submit">かくにん</button>
+</form>
