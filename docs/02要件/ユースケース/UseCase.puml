@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "ログアウトユーザー" as Guest
+actor "ログインユーザー" as User
+actor "管理者" as Admin
+Admin --|> User
+rectangle "掲示板アプリケーション" {
+  usecase "ログイン" as Login
+  usecase "ログアウト" as Logout
+  usecase "スレッド閲覧" as ThreadView
+  usecase "レス閲覧" as ReplyView
+  usecase "スレッド投稿" as ThreadPost
+  usecase "スレッド削除" as ThreadDelete
+  usecase "レス投稿" as ReplyPost
+  usecase "レス削除" as ReplyDelete
+  usecase "マスタ編集" as MasterEdit
+  usecase "ユーザー管理" as UserManage
+}
+Guest -- Login
+Guest -- ThreadView
+Guest -- ReplyView
+User -- Logout
+User -- ThreadView
+User -- ReplyView
+User -- ThreadPost
+User -- ThreadDelete
+User -- ReplyPost
+User -- ReplyDelete
+Admin -- MasterEdit
+Admin -- UserManage
+@enduml
