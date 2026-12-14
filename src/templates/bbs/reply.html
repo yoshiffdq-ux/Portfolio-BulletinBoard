@@ -45,12 +45,15 @@
                         投稿者：{{ login_user.name}} 
                     </p>
                     
-                    <form method="post">
+                    <form 
+                        action="{% url 'reply_post' thread.thread_id %}"
+                        method="post">
                         {% csrf_token %}
+                        <!-- textareaの閉じタグ不良で
+                         余計な空白がDefaultで入っていたのを修正 -->
                         <textarea name="body" 
                                   placeholder="本文を入力してください"
-                                  required>
-                        </textarea>
+                                  required></textarea>
                         <button type="submit">投稿</button>
                     </form>
 

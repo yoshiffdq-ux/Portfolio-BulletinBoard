@@ -52,4 +52,16 @@ urlpatterns = [
 
     # レス投稿エラーダイアログ
     path("reply/post/error/", views.reply_post_error, name="reply_post_error"),
+
+    # ↓不要になったら整理する
+    
+    # レス投稿確認ダイアログ
+    path("reply/<uuid:thread_id>/post/confirm",
+         reply_post_views.reply_post_register,
+         name="reply_post_confirm"),
+
+    # レス登録処理
+    path("reply/<uuid:thread_id>/post/",
+         reply_post_views.reply_post,
+         name="reply_post"),
 ]
