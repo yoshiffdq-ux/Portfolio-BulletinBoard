@@ -1,0 +1,27 @@
+dialog {
+  margin: auto;
+  padding: 16px;
+}
+
+.drag-handle {
+  cursor: move;
+  font-weight: bold;
+  user-select: none;
+}
+
+.container {
+  width: 1200px;
+  margin: 0 auto;
+}
+
+.dialogBtn-large{
+    width: 200px;
+    padding: 10px;
+    box-sizing: border-box;
+/*
+    ボタンを黒枠で囲み、背景を水色にする
+    border: 1px solid #68779a;
+    background: #cbe8fa;
+*/
+    cursor: pointer;
+}
