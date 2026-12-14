@@ -1,1 +1,35 @@
-<h1>ログインエラーダイアログ</h1>
+<!-- ログインエラーダイアログ -->
+<dialog id="login-err-dialog">
+<div class="drag-handle" id="dragHandle">
+  <p>{{error_message}}</p>
+  <form method="post" action="{% url 'login' %}">
+  <center>
+    <input type="button" class="dialogBtn-large" value="OK" onclick="location.href='{% url 'login' %}'">
+  </center>
+  </form>
+</div>
+</dialog> 
+
+<!-- ダイアログを表示させるボタンを非表示にする -->
+<button id="login-err-Btn" style="display: none;">ダイアログ表示</button>
+
+<script>
+    	// ログインエラーダイアログ
+
+	      // HTMLの挿入が完了してから、要素の取得とイベント登録を行う
+	      const dialog = document.getElementById('login-err-dialog'); // 呼び出すページのダイアログ名
+	      const openBtn = document.getElementById('login-err-Btn'); // ダイアログを開くボタンの名称
+
+		  // エラーメッセージが入力されていたらダイアログを表示する。
+		  if ("{{ error_message }}" !== ""){
+			
+	        // モーダルとして開く
+	        openBtn.addEventListener('click', () => {
+	          dialog.showModal();
+	        });
+      }
+			
+			// システムが自動でダイアログを開くボタンを押す
+			openBtn.click();
+		  
+</script>

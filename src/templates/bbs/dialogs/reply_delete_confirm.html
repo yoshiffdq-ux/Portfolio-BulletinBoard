@@ -1,0 +1,43 @@
+<!-- レス削除確認ダイアログ -->
+<dialog id="reply-delete-dialog">
+<div class="drag-handle" id="dragHandle">
+  <p>{{error_message}}</p>
+  <form method="post" action="{% url 'reply_delete_confirm' %}">
+  <center>
+    <input type="button"  value="はい" onclick="location.href='reply_delete_views.py'">
+    <button id="reply-delete-close-Btn" type="button"  onclick="document.getElementById('reply-delete-dialog').close()">いいえ</button>
+  </center>
+  </form>
+</div>
+</dialog>  
+
+<!-- ダイアログを表示させるボタンを非表示にする -->
+<button id="reply-delete-Btn" style="display: none;">ダイアログ表示</button>
+
+<script>
+
+    	// レス削除確認ダイアログ
+
+	      // HTMLの挿入が完了してから、要素の取得とイベント登録を行う
+	      const dialog = document.getElementById('reply-delete-dialog'); // 呼び出すページのダイアログ名
+	      const openBtn = document.getElementById('reply-delete-Btn'); // ダイアログを開くボタンの名称
+          const closeBtn = document.getElementById('reply-delete-close-Btn'); // ダイアログを閉じるボタンの名称
+
+		  // エラーメッセージが入力されていたらダイアログを表示する。
+		  if ("{{ error_message }}" !== ""){
+			
+	        // モーダルとして開く
+	        openBtn.addEventListener('click', () => {
+	          dialog.showModal();
+	        });
+
+          // 閉じる
+	        closeBtn.addEventListener('click', () => {
+	          dialog.close();
+	        });
+          }
+			
+			// システムが自動でダイアログを開くボタンを押す
+			openBtn.click();
+
+</script>
