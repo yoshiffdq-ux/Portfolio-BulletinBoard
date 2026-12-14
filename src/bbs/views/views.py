@@ -23,10 +23,15 @@ def thread_delete_confirm(request):
     context = {"error_message": "スレッドを削除しますか？"}
     return render(request, "bbs/dialogs/thread_delete_confirm.html", context)
 
+# スレッド投稿確認ダイアログ（入れ子で書く場合は削除してください。）
+def thread_post_confirm(request):
+    context = {"error_message" : "この内容でよろしいですか？"}
+    return render(request, "bbs/dialogs/thread_post_confirm.html", context)
 
 # スレッド投稿エラーダイアログ
 def thread_post_error(request):
-    return render(request, "bbs/dialogs/thread_post_error.html")
+    context = {"error_message" : "入力内容が不正です。"}
+    return render(request, "bbs/dialogs/thread_post_error.html", context)
 
 
 # レス削除確認ダイアログ

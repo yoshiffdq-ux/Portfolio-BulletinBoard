@@ -1,0 +1,131 @@
+
+/* ページ全体 */
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background-color: #f3f5f8;
+    font-family:
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+    color: #333;
+}
+
+/* 投稿フォーム全体 */
+.thread-post-container {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 35px 40px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ページタイトル */
+.thread-post-container h1 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e5e9ef;
+    font-size: 24px;
+    color: #26374a;
+}
+
+/* 入力項目 */
+.form-group {
+    margin-bottom: 25px;
+}
+
+/* ラベル */
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* テキスト入力・本文入力 */
+.form-group input,
+.form-group textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccd3dc;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* タイトル入力欄 */
+.form-group input {
+    height: 45px;
+}
+
+/* 本文入力欄 */
+.form-group textarea {
+    min-height: 250px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* 入力欄フォーカス時 */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3978bd;
+    box-shadow: 0 0 0 3px rgba(57, 120, 189, 0.12);
+}
+
+/* プレースホルダー */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a5adb8;
+}
+
+/* 投稿ボタン */
+.thread-post-button {
+    display: block;
+    width: 220px;
+    margin: 30px auto 0;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #3978bd;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* マウスオーバー */
+.thread-post-button:hover {
+    background-color: #285f9b;
+}
+
+/* 押下時 */
+.thread-post-button:active {
+    background-color: #204c7c;
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .thread-post-container {
+        padding: 25px 18px;
+    }
+
+    .thread-post-container h1 {
+        font-size: 20px;
+    }
+
+    .thread-post-button {
+        width: 100%;
+    }
+}
