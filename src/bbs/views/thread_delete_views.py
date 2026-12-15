@@ -7,7 +7,7 @@ from ..models import Thread,Reply
 @require_POST
 def thread_delete(request,thread_id):
 
-     # URLから受け取った thread_id で削除対象のスレッドを取得
+     # URLから受け取った thread_id で削除対象のスレッドを取得する
       thread = get_object_or_404(Thread, pk=thread_id)
 
     # トランザクションを使用してスレッドと関連するレスを削除

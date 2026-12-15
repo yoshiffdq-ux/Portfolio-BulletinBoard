@@ -85,7 +85,7 @@
                     <span class="thread-date">{{ thread.created_dtm }}</span>
 
                     <!-- 削除ボタン -->
-                    <!--削除先がきまってないので、あとで変える-->
+                    <!--削除先-->
                     <form action="{% url 'thread_delete' thread.thread_id %}" method="POST">
                         {% csrf_token %}
                         <!--削除先にIDを持たせる-->
