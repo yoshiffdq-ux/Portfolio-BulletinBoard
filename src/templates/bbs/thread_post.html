@@ -9,6 +9,9 @@
     <title>Document</title>
 </head>
 <body>
+
+     <!-- 共有ヘッダーから取得-->
+    {% include "bbs/base.html" %}
   
     <!-- 確認用ファイルにアクションかけてます -->
 <form action="{% url 'thread_post' %}" method="post">
