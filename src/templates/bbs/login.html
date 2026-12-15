@@ -10,6 +10,9 @@
         <link rel="stylesheet" href="{% static 'css/login.css' %}">
     </head>
     <body>
+        <!-- 共有ヘッダーから取得-->
+        {% include "bbs/base.html" %}
+
         <div class="login-container">
             <h1>ログイン情報入力</h1>
 

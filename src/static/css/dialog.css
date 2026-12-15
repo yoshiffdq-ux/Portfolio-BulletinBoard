@@ -6,6 +6,7 @@ dialog {
 .drag-handle {
   cursor: move;
   font-weight: bold;
+  color: #f70404;
   user-select: none;
 }
 

@@ -1,7 +1,7 @@
 <!-- ログインエラーダイアログ -->
 <dialog id="login-err-dialog">
 <div class="drag-handle" id="dragHandle">
-  <p>{{error_message}}</p>
+  <p>{{error}}</p>
   <form method="post" action="{% url 'login' %}">
   <center>
     <input type="button" class="dialogBtn-large" value="OK" onclick="location.href='{% url 'login' %}'">
@@ -21,7 +21,7 @@
 	      const openBtn = document.getElementById('login-err-Btn'); // ダイアログを開くボタンの名称
 
 		  // エラーメッセージが入力されていたらダイアログを表示する。
-		  if ("{{ error_message }}" !== ""){
+		  if ("{{ error }}" !== ""){
 			
 	        // モーダルとして開く
 	        openBtn.addEventListener('click', () => {

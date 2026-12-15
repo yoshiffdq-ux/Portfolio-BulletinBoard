@@ -9,7 +9,7 @@
 
 body {
     margin: 0;
-    padding: 0;
+    padding: 60px 0;
     font-family: "Yu Gothic", "Meiryo", sans-serif;
     background-color: #f3f5f8;
     color: #333;
@@ -26,6 +26,8 @@ header {
     color: #ffffff;
     padding: 15px 30px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    position: fixed;
+    top: 0;
 }
 
 header nav {

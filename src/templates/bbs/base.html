@@ -1,1 +1,50 @@
-<h1>共通テンプレート</h1>
+<!-- cssのload -->
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/thread.css' %}">
+</head>
+
+<body>
+ <!-- ログイン＆アウトのボタンのON/OFFをif文で分岐
+         スレッド新規投稿ボタンも同様にログイン状態でのみ出現します -->
+    <header>
+        <nav>
+            <!-- 現段階ではHOMEページの定義がされていないため、
+                thread.html に遷移でUI上は何も変化がないです -->
+            <a href="{% url 'thread' %}">
+                <button>ホーム</button>
+            </a>
+
+            <!-- ログインユーザー判定
+                ログイン中なら名前とログアウトボタンを表示-->
+             {% if user_id %}
+                <p>こんにちは！{{ login_user_name }} さん</p>
+    
+            <!-- ログアウト処理
+                現段階でログアウト → ログインへの遷移はテストOK
+                DLGを噛ませる場合別途追記が必要 -->
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">ログアウト</button>
+            </form>
+
+            <!-- 未ログインならログインボタンを表示 -->
+            {% else %}
+                <a href="{% url 'login' %}">
+                    <button>ログイン</button>
+                </a>
+            {% endif %}
+
+            <!-- ここに外部HTML（共通エラーダイアログ）が読み込まれる -->
+            {% include "bbs/dialogs/error.html" %}
+
+        </nav>
+    </header>
+</body>
+</html>
