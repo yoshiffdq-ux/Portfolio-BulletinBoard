@@ -1,15 +1,31 @@
-<!-- 入れ子にする場合はthread_post.htmlに差し込んでください。
-     新規投稿の挙動確認のためにサクッと作った内容です。 -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
 
-<h1>スレッド投稿確認ダイアログ</h1>
-<p>{{ error_message }}</p>
-<p>タイトル：{{ title }}</p>
-<p>内容：{{ body }}</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/thread_post_confirm.css' %}">
+    <title>投稿確認画面</title>
+</head>
 
-<form action="{% url 'thread_post_confirm' %}" method="post">
-    {% csrf_token %}
-    <input type="hidden" name="title" value="{{ title }}">
-    <input type="hidden" name="body" value="{{ body }}">
-    <button type="submit">かくにん</button>
-    </a>
-</form>
+<body>
+    <div class="container">
+        <h1 class="headline">以下の内容でよろしいですか？</h1>
+            <p>タイトル</p>
+            <p class="title-line">{{ title }}</p>
+            <p>内容</p>
+            <p class="body">{{ body }}</p>
+
+        <form 
+            action="{% url 'thread_post_confirm' %}"
+            method="post">
+            
+            {% csrf_token %}
+            <input type="hidden" name="title" value="{{ title }}">
+            <input type="hidden" name="body" value="{{ body }}">
+            <button type="submit" class="btn">確認</button>
+        </form>
+    </div>
+</body>
+</html>
