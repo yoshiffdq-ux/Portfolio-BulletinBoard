@@ -86,7 +86,7 @@
 
                     <!-- 削除ボタン -->
                     <!--削除先がきまってないので、あとで変える-->
-                    <form action="/thread/delete" method="POST">
+                    <form action="{% url 'thread_delete' thread.thread_id %}" method="POST">
                         {% csrf_token %}
                         <!--削除先にIDを持たせる-->
                         <button type="submit" 
