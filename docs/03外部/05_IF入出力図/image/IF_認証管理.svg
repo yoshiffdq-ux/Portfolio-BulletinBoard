@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#475569"/></marker></defs>
+<rect width="1000" height="740" fill="white"/>
+<g font-family="Noto Sans CJK JP, Meiryo, sans-serif" fill="#334155" font-size="16">
+<rect x="20" y="15" width="960" height="48" rx="5" fill="#294b70"/><text x="500" y="46" text-anchor="middle" fill="white" font-size="23" font-weight="bold">インターフェース図 ― 認証管理 Ver.1</text>
+<rect x="50" y="85" width="900" height="52" rx="5" fill="#e8f1fc" stroke="#537da7"/><text x="500" y="117" text-anchor="middle" font-size="20" font-weight="bold">フロントエンド</text>
+<g stroke="#475569" stroke-width="1.7" fill="none" marker-end="url(#a)"><path d="M65 137 V375"/><path d="M475 375 V137"/><path d="M525 137 V375"/><path d="M935 375 V137"/></g>
+<rect x="85" y="153" width="370" height="205" rx="5" fill="#f8fafc" stroke="#94a3b8"/><rect x="545" y="153" width="370" height="205" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+<g font-weight="bold"><text x="100" y="178">IF-001 ログイン（HTTP）</text><text x="560" y="178">IF-002 ログアウト（HTTP）</text></g>
+<path d="M100 190 H440 M560 190 H900" stroke="#cbd5e1"/>
+<text x="100" y="214">入力 ↓　login_user、password</text><text x="100" y="244" fill="#287849">正常時 ↑</text><text x="115" y="266">SCR-02 スレッド一覧へ遷移</text><text x="100" y="294" fill="#b54747">異常時 ↑</text><text x="115" y="316">SCR-01 自己遷移・DLG-06表示</text><text x="115" y="338">error_message</text>
+<text x="560" y="214">入力 ↓　個別入力項目なし</text><text x="560" y="244" fill="#287849">正常時 ↑</text><text x="575" y="266">SCR-02 ホームへ遷移</text><text x="560" y="294" fill="#b54747">異常時 ↑</text><text x="575" y="316">自己遷移・DLG-06表示</text><text x="575" y="338">error_message</text>
+<rect x="50" y="375" width="900" height="58" rx="5" fill="#fff0db" stroke="#c28b43"/><text x="500" y="399" text-anchor="middle" font-size="20" font-weight="bold">バックエンド</text><text x="500" y="420" text-anchor="middle" font-size="14">認証処理・パスワードハッシュ照合</text>
+<g stroke="#475569" stroke-width="1.7" fill="none" marker-end="url(#a)"><path d="M65 433 V650"/><path d="M475 650 V433"/><path d="M535 433 V650"/><path d="M935 433 V650"/></g>
+<rect x="85" y="450" width="370" height="183" rx="5" fill="#f0f7f1" stroke="#82aa8c"/><rect x="555" y="450" width="360" height="183" rx="5" fill="#f5f0fa" stroke="#aa96c6"/>
+<g fill="#355d40"><text x="100" y="476" font-weight="bold">IF-003 ユーザー検索</text><text x="100" y="499">Django ORM ／ 取得</text><path d="M100 510 H440" stroke="#82aa8c"/><text x="100" y="535">検索条件 ↓　user_id</text><text x="100" y="565">取得項目 ↑</text><text x="115" y="589">user_id、name、password_hash</text></g>
+<g fill="#62468a"><text x="570" y="476" font-weight="bold">IF-020 セッション登録</text><text x="570" y="500">入力 ↓　user_id、name</text><text x="570" y="524" font-size="14">認証成功時のみ登録</text><path d="M570 538 H900" stroke="#aa96c6"/><text x="570" y="564" font-weight="bold">IF-022 セッション削除</text><text x="570" y="588">入力 ↓　対象セッション</text><text x="570" y="612" font-size="14">ログアウト時に削除</text></g>
+<rect x="50" y="650" width="440" height="55" rx="5" fill="#e0f0e3" stroke="#69977b"/><text x="270" y="684" text-anchor="middle" font-size="20" font-weight="bold">DB ／ User</text><rect x="520" y="650" width="430" height="55" rx="5" fill="#eee5f8" stroke="#aa96c6"/><text x="735" y="684" text-anchor="middle" font-size="20" font-weight="bold">Webセッション</text>
+<text x="500" y="727" text-anchor="middle" font-size="13" fill="#64748b">ログアウトは DLG-01 で確認後に実行。異常時は error_message を返す（DLG-06／error.html）。</text>
+</g></svg>

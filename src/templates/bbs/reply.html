@@ -18,22 +18,49 @@
                 <p>投稿日：{{ thread.created_dtm }}</p>
             </div>
 
+            <!-- エラーメッセージがあるときだけ表示 -->
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
             <!-- レス一覧 -->
             <div class="reply-list">
                 {% for reply in replies %}
 
+                <div class="reply-item">
+
                     <p class="reply-number">
                         レス番号：{{ reply.number }} 
                     </p>
+
                     <p class="reply-user">
                         投稿者：{{ reply.user.name }} 
                     </p>
+                <div class="reply-content">    
                     <p class="reply-body">
                         本文：{{ reply.body }}
                     </p>
 
-                {% endfor %}    
+                    <!-- スレ主以外のレスに削除ボタンを表示 -->
+                    {% if reply.number != 1 %}
+
+                        <!-- ボタンOnclickでダイアログを呼び出す
+                             スレッド&レスIDごとに処理を行う -->
+                        <button 
+                            type="button"
+                            class="delete-btn"
+                            onclick="openReplyDeleteDialog(
+                                '{{ thread.thread_id }}',
+                                '{{ reply.reply_id }}'
+                            )">
+                            削除</button>
+                    {% endif %}
+                </div>
             </div>
+        {% endfor %}    
+    </div>
             
             <!-- レス投稿画面 -->
             <div class="post-container">
@@ -45,12 +72,15 @@
                         投稿者：{{ login_user.name}} 
                     </p>
                     
-                    <form method="post">
+                    <form 
+                        action="{% url 'reply_post' thread.thread_id %}"
+                        method="post">
                         {% csrf_token %}
+                        <!-- textareaの閉じタグ不良で
+                         余計な空白がDefaultで入っていたのを修正 -->
                         <textarea name="body" 
                                   placeholder="本文を入力してください"
-                                  required>
-                        </textarea>
+                                  required></textarea>
                         <button type="submit">投稿</button>
                     </form>
 
@@ -62,5 +92,9 @@
                 {% endif %}
             </div>
         </div>
+
+        <!-- レス削除確認DLG -->
+        <!-- settings.pyのBASEDIRから見た相対パス（現在はsrc/templatesが基準地点） -->
+        {% include "bbs/dialogs/reply_delete_confirm.html" %}
     </body>
 </html>

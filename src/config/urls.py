@@ -35,9 +35,6 @@ urlpatterns = [
     # スレッド投稿画面
     path("thread/post/", thread_post_views.thread_post, name="thread_post"),
 
-    # スレッド削除処理
-    path("thread/<uuid:thread_id>/delete/", thread_delete_views.thread_delete, name="thread_delete"),
-
     # スレッド削除確認ダイアログ（表示確認）
     path("thread/delete/confirm/", views.thread_delete_confirm, name="thread_delete_confirm"),
 
@@ -50,6 +47,23 @@ urlpatterns = [
     # レス削除確認ダイアログ（表示確認）
     path("reply/delete/confirm/", views.reply_delete_confirm, name="reply_delete_confirm"),
 
+    # レス削除処理追加
+    path("reply/<uuid:thread_id>/delete/<uuid:reply_id>/",
+         reply_delete_views.reply_delete,
+         name="reply_delete"),
+
     # レス投稿エラーダイアログ
     path("reply/post/error/", views.reply_post_error, name="reply_post_error"),
+
+    # ↓不要になったら整理する
+    
+    # レス投稿確認ダイアログ
+    path("reply/<uuid:thread_id>/post/confirm",
+         reply_post_views.reply_post_register,
+         name="reply_post_confirm"),
+
+    # レス登録処理
+    path("reply/<uuid:thread_id>/post/",
+         reply_post_views.reply_post,
+         name="reply_post"),
 ]

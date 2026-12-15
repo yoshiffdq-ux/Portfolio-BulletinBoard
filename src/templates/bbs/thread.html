@@ -55,8 +55,7 @@
                  {% if user_id %}
                     <form 
                         action="{% url 'thread_post' %}"
-                        method="post" >
-                        {% csrf_token %}
+                        method="get" >
                         <button>スレッドを投稿する</button>
                     </form>
                  {% endif %}
