@@ -35,6 +35,10 @@ urlpatterns = [
     # スレッド投稿画面
     path("thread/post/", thread_post_views.thread_post, name="thread_post"),
 
+    
+    # スレッド削除処理
+    path("thread/<uuid:thread_id>/delete/", thread_delete_views.thread_delete, name="thread_delete"),
+
     # スレッド削除確認ダイアログ（表示確認）
     path("thread/delete/confirm/", views.thread_delete_confirm, name="thread_delete_confirm"),
 
