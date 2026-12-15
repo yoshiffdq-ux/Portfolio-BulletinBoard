@@ -1,14 +1,30 @@
 <!-- レス削除確認ダイアログ -->
+<!-- インデント整理とボタンの再配置 -->
 <dialog id="reply-delete-dialog">
-<div class="drag-handle" id="dragHandle">
-  <p>{{error_message}}</p>
-  <form method="post" action="{% url 'reply_delete_confirm' %}">
-  <center>
-    <input type="button"  value="はい" onclick="location.href='reply_delete_views.py'">
-    <button id="reply-delete-close-Btn" type="button"  onclick="document.getElementById('reply-delete-dialog').close()">いいえ</button>
-  </center>
-  </form>
-</div>
+	<div class="drag-handle" id="dragHandle">
+  		<p>本当に削除しますか？</p>
+
+  		<form 
+			method="post"
+			id="reply-delete-form">
+
+			{% csrf_token %}
+  			<center>
+    			<button type="submit">はい</button>
+
+				<button
+					id="reply-delete-close-Btn"
+					type="button"
+					onclick=
+						"document.getElementById(
+						'reply-delete-dialog'
+					).close()">
+					いいえ	
+				</button>
+
+			</center>
+  		</form>
+	</div>
 </dialog>  
 
 <!-- ダイアログを表示させるボタンを非表示にする -->
@@ -16,28 +32,35 @@
 
 <script>
 
-    	// レス削除確認ダイアログ
+	// レス削除確認ダイアログ
 
-	      // HTMLの挿入が完了してから、要素の取得とイベント登録を行う
-	      const dialog = document.getElementById('reply-delete-dialog'); // 呼び出すページのダイアログ名
-	      const openBtn = document.getElementById('reply-delete-Btn'); // ダイアログを開くボタンの名称
-          const closeBtn = document.getElementById('reply-delete-close-Btn'); // ダイアログを閉じるボタンの名称
+	// HTMLの挿入が完了してから、要素の取得とイベント登録を行う
+	const dialog = document.getElementById('reply-delete-dialog'); // 呼び出すページのダイアログ名
+	const openBtn = document.getElementById('reply-delete-Btn'); // ダイアログを開くボタンの名称
+	const closeBtn = document.getElementById('reply-delete-close-Btn'); // ダイアログを閉じるボタンの名称
+	
+	// URLが固定で削除対象を特定できないと怒られたので、60行目まで追記
+	// 削除フォームの要素取得
+	const deleteForm = document.getElementById('reply-delete-form');
 
-		  // エラーメッセージが入力されていたらダイアログを表示する。
-		  if ("{{ error_message }}" !== ""){
-			
-	        // モーダルとして開く
-	        openBtn.addEventListener('click', () => {
-	          dialog.showModal();
-	        });
+	// 削除対象をIDを引数にして特定
+	// reply.htmlの削除ボタンに以下の関数を呼び出すonclickを設定
+	function openReplyDeleteDialog(thread_id, reply_id){
+	// ≒ public void openReplyDeleteDialog(
+	//		String threadId, String replyId){}
+		
+		// urls.pyに以下のURLの詳細を指定している、IDはUUID
+		// ``はテンプレートリテラル、バックスタックで文字列に変数を入れる
+		deleteForm.action =
+			`/reply/${thread_id}/delete/${reply_id}/`;
+			// ≒ Srting url = "/reply/" + threadId + "/delete/" + replyId + "/";
+	
+	// モーダルとして開く
+		dialog.showModal();
+	}
 
-          // 閉じる
-	        closeBtn.addEventListener('click', () => {
-	          dialog.close();
-	        });
-          }
-			
-			// システムが自動でダイアログを開くボタンを押す
-			openBtn.click();
-
+	// 閉じる
+	closeBtn.addEventListener('click', () => {
+		dialog.close();
+	});
 </script>

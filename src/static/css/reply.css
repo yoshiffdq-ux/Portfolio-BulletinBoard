@@ -163,3 +163,52 @@ button:hover {
         padding: 15px;
     }
 }
+
+/* 削除ボタンとそれに伴う変更 */
+/* レスボックス */
+.reply-item {
+    position: relative;
+    padding: 20px 100px 20px 20px;
+    margin-bottom: 12px;
+    background-color: #ffffff;
+    border: 1px solid #e0e5eb;
+    border-radius: 8px;
+}
+
+/* 本文とボタンの配置 */
+.reply-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* レス本文 */
+.reply-body {
+    margin: 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* 削除ボタン */
+.reply-item .delete-btn {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+
+    padding: 6px 14px;
+    background-color: #dc3545;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.reply-item .delete-btn:hover {
+    background-color: #b02a37;
+}
+
+/* マウスオーバー */
+.reply-item .delete-btn:hover {
+    background-color: #b02a37 !important;
+}

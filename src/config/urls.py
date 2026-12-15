@@ -50,6 +50,11 @@ urlpatterns = [
     # レス削除確認ダイアログ（表示確認）
     path("reply/delete/confirm/", views.reply_delete_confirm, name="reply_delete_confirm"),
 
+    # レス削除処理追加
+    path("reply/<uuid:thread_id>/delete/<uuid:reply_id>/",
+         reply_delete_views.reply_delete,
+         name="reply_delete"),
+
     # レス投稿エラーダイアログ
     path("reply/post/error/", views.reply_post_error, name="reply_post_error"),
 

@@ -1,10 +1,27 @@
-<h1>レス投稿確認ダイアログ</h1>
-<p>以下の内容でレス投稿をします</p>
-<p>レス内容：{{ body }}</p>
+{% load static %}
+<!DOCTYPE HTML>
+<html lang="ja">
 
-<form action="{% url 'reply_post_confirm' thread_id %}"
-      method="post">
-      {% csrf_token %}
-      <input type="hidden" name="body" value="{{ body }}">
-      <button type="submit">かくにん</button>
-</form>
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width initial-scale=1.0">
+      <link rel="stylesheet" href="{% static 'css/reply_post.css' %}">
+</head>
+<body>
+      <div class="reply-container">
+            <h1 class="title-line">レス投稿確認ダイアログ</h1>
+
+                  <p class="reply-post">以下の内容でレス投稿をします</p>
+                  <p class="reply-body">{{ body }}</p>
+
+                  <form action="{% url 'reply_post_confirm' thread_id %}"
+                        method="post"
+                        class="confirm">
+                        {% csrf_token %}
+                        <input type="hidden" name="body" value="{{ body }}">
+                        <button type="submit" class="btn">確認</button>
+                  </form>
+      </div>
+</body>
+</html>
+
