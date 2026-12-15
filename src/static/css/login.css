@@ -10,7 +10,9 @@ body {
     align-items: center;
 }
 
+/* ログイン画面 */
 .login-container {
+    box-sizing: border-box;
     background-color: white;
     width: 320px;
     padding: 35px;
@@ -18,24 +20,26 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-h1 {
+/* タイトル */
+.login-container h1 {
     text-align: center;
     font-size: 24px;
     margin-bottom: 30px;
     color: #333;
 }
 
+/* 入力項目 */
 .form-group {
     margin-bottom: 20px;
 }
 
-label {
+.form-group label {
     display: block;
     margin-bottom: 7px;
     color: #555;
 }
 
-input {
+.form-group input {
     box-sizing: border-box;
     width: 100%;
     padding: 11px;
@@ -44,12 +48,13 @@ input {
     font-size: 16px;
 }
 
-input:focus {
+.form-group input:focus {
     outline: none;
     border-color: #3978c5;
 }
 
-button {
+/* ログインボタン */
+.login-container button {
     width: 100%;
     padding: 12px;
     background-color: #3978c5;
@@ -60,12 +65,21 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+.login-container button:hover {
     background-color: #285f9e;
 }
 
+/* エラーメッセージ */
 .error-message {
     color: #d93025;
     text-align: center;
     font-size: 14px;
+}
+
+/* メディアクエリ */
+@media(max-width: 60px){
+    .login-container{
+        margin: 35px auto;
+        padding: 25px;
+    }
 }
