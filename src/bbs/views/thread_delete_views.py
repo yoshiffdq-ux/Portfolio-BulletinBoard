@@ -30,7 +30,8 @@ def thread_delete(request):
         thread_id=thread_id,
         is_deleted=False,
         )
-
+    
+    # スレッドIDの走査
     if not thread_id:
         messages.error(request, "スレッドが存在しません。")
         return redirect("thread")
