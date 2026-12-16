@@ -1,10 +1,12 @@
 <!-- スレッド削除確認ダイアログ -->
 <dialog id="thread-delete-dialog">
   <div class="drag-handle" id="dragHandle">
-    <p>{{error_message}}</p>
-    <form method="post" action="{% url 'thread' %}">
+    <p>スレッドを削除しますか？</p>
+
+    <form method="post" id="thread-delete-form">
+	  {% csrf_token %}
       <center>
-        <input type="button"  value="はい" onclick="location.href='thread_delete_views.py'">
+        <button type="submit">はい</button> 
         <button id="thread-delete-closeBtn"type="button"  onclick="document.getElementById('thread-delete-dialog').close()">いいえ</button>
       </center>
     </form>
@@ -19,25 +21,31 @@
     	// スレッド削除確認ダイアログ
 
 	      // HTMLの挿入が完了してから、要素の取得とイベント登録を行う
-	      const dialog = document.getElementById('thread-delete-dialog'); // 呼び出すページのダイアログ名
-	      const openBtn = document.getElementById('thread-delete-Btn'); // ダイアログを開くボタンの名称
-        const closeBtn = document.getElementById('thread-delete-closeBtn'); // ダイアログを閉じるボタンの名称
+	      const threadDialog = document.getElementById('thread-delete-dialog'); // 呼び出すページのダイアログ名
+	      const threadOpenBtn = document.getElementById('thread-delete-Btn'); // ダイアログを開くボタンの名称
+          const threadCloseBtn = document.getElementById('thread-delete-closeBtn'); // ダイアログを閉じるボタンの名称
+        // 削除フォームの要素取得
+	    const threadDeleteForm = document.getElementById('thread-delete-form');
 
-		  // エラーメッセージが入力されていたらダイアログを表示する。
-		  if ("{{ error_message }}" !== ""){
-			
-	        // モーダルとして開く
-	        openBtn.addEventListener('click', () => {
-	          dialog.showModal();
-	        });
+		// 削除対象をIDを引数にして特定
+		// thread.htmlの削除ボタンに以下の関数を呼び出すonclickを設定
+		function openThreadDeleteDialog(thread_id){
+		  // ≒ public void openThreadDeleteDialog(String threadId){}
+		  
+		  // urls.pyに以下のURLの詳細を指定している、IDはUUID
+		  // ``はテンプレートリテラル、バックスタックで文字列に変数を入れる
+		  threadDeleteForm.action = `/thread/${thread_id}/delete/`;
+		  // ≒ Srting url = "/thread/" + threadId + "/delete/";
+  
+		  // モーダルとして開く
+		  threadDialog.showModal();
+		}
 
           // 閉じる
-	        closeBtn.addEventListener('click', () => {
-	          dialog.close();
+	        threadCloseBtn.addEventListener('click', () => {
+	          threadDialog.close();
 	        });
-      }
+      </script>
 			
-			// システムが自動でダイアログを開くボタンを押す
-			openBtn.click();
+			
 
-</script>

@@ -88,17 +88,12 @@
                     <span class="thread-date">{{ thread.created_dtm }}</span>
 
                     <!-- 削除ボタン -->
-                    <!--削除先-->
-                    <form action="{% url 'thread_delete' thread.thread_id %}" method="POST">
-                        {% csrf_token %}
-                        <!--削除先にIDを持たせる-->
-                        <button type="submit" 
-                                name="thread_id" 
-                                value="{{ thread.thread_id }}" 
-                                class="delete-button">
-                            削除
-                        </button>
-                    </form>
+                    <!-- formタグなしでOK（type="button" を指定） -->
+                    <button type="button" onclick="openThreadDeleteDialog('{{ thread.thread_id }}')"
+                    class="delete-button">
+                                  削除
+                                   </button>
+
 
                 </div>
                 {% endfor %}
@@ -106,6 +101,10 @@
             </div>
 
         </main>
+  
+<!-- ここに外部HTMLが読み込まれる -->
+{% include "bbs/dialogs/thread_delete_confirm.html" %}
+
 </body>
 
 </html>

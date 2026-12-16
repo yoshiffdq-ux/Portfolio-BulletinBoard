@@ -17,6 +17,7 @@ def thread_delete(request,thread_id):
         # スレッドを削除
         thread.delete()
 
+     
     # スレッド一覧画面へ戻る
       return redirect("thread") 
 
