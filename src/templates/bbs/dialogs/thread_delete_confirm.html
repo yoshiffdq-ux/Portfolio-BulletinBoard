@@ -25,8 +25,6 @@
 	      const threadDialog = document.getElementById('thread-delete-dialog'); // 呼び出すページのダイアログ名
 	      const threadOpenBtn = document.getElementById('thread-delete-Btn'); // ダイアログを開くボタンの名称
           const threadCloseBtn = document.getElementById('thread-delete-closeBtn'); // ダイアログを閉じるボタンの名称
-		  // 隠しinput要素を取得
-          const threadIdInput = document.getElementById('thread_id');
           // 削除フォームの要素取得
 	      const threadDeleteForm = document.getElementById('thread-delete-form');
 
@@ -42,10 +40,10 @@
 		  // urls.pyに以下のURLの詳細を指定している、IDはUUID
 		  // ``はテンプレートリテラル、バックスタックで文字列に変数を入れる
 		  threadDeleteForm.action = `/thread/delete/`;
-		  document.getElementById('thread_id').value = thread_id;
+		  
 		  // ≒ Srting url = "/thread/" + threadId + "/delete/";
 
-		  // 2. 隠しinputのvalueに、クリックされたスレッドのIDをセット（重要！）
+		  // 2. 隠しinputのvalueに、クリックされたスレッドのIDをセット
           threadIdInput.value = thread_id;
 
   
