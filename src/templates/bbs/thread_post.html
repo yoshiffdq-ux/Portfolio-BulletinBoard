@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'css/thread_post.css' %}">
+    <script src="{% static 'js/thread_post_error.js' %}" defer></script>
     <title>Document</title>
 </head>
 <body>
@@ -14,9 +15,11 @@
     {% include "bbs/base.html" %}
   
     <!-- 確認用ファイルにアクションかけてます -->
-<form action="{% url 'thread_post' %}" method="post">
-    
-    
+<form 
+    action="{% url 'thread_post' %}"
+    id="thread-post-error"
+    method="post">
+        
     {% csrf_token %}
 
     <div class="form-group">
@@ -34,5 +37,7 @@
         スレッド投稿
     </button>   
 </form>
+
+{% include "bbs/dialogs/thread_post_error.html" %}
 </body>
 </html>

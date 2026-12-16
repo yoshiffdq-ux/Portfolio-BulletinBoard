@@ -1,36 +1,37 @@
 <!-- スレッド投稿エラーダイアログ -->
 <dialog id="thread-posterr-dialog">
-<div class="drag-handle" id="dragHandle">
-  <p>{{error_message}}</p>
-  <form method="post" action="{% url 'thread_post' %}">
-    <center>
-      <input type="button" class="dialogBtn-large" value="OK" onclick="location.href='thread_post_views.py'">
-    </center>
-  </form>
-</div>
-</dialog>  
+	<div class="drag-handle" id="dragHandle">
+		<p id="thread-posterr-message"></p>
+
+		<center>
+			<button type="button"
+				class="dialogBtn-large"
+				onclick="document.getElementById(
+					'thread-posterr-dialog'
+				).close()">
+				OK
+			</button>
+		</center>
+	</div>
+</dialog>
 
 
 <!-- ダイアログを表示させるボタンを非表示にする -->
 <button id="thread-posterr-Btn" style="display: none;">ダイアログ表示</button>
 
 <script>
-    	// スレッド投稿エラーダイアログ
+	// エラーメッセージとモーダル表示
+	window.openThreadPostErrorDialog = function(message){
 
-	      // HTMLの挿入が完了してから、要素の取得とイベント登録を行う
-	      const dialog = document.getElementById('thread-posterr-dialog'); // 呼び出すページのダイアログ名
-	      const openBtn = document.getElementById('thread-posterr-Btn'); // ダイアログを開くボタンの名称
+		const dialog = document.getElementById(
+			'thread-posterr-dialog'
+		);
 
-		  // エラーメッセージが入力されていたらダイアログを表示する。
-		  if ("{{ error_message }}" !== ""){
-			
-	        // モーダルとして開く
-	        openBtn.addEventListener('click', () => {
-	          dialog.showModal();
-	        });
-      }
-			
-			// システムが自動でダイアログを開くボタンを押す
-			openBtn.click();
-		  
+		const messageArea = document.getElementById(
+			'thread-posterr-message'
+		);
+
+		messageArea.textContent = message;
+		dialog.showModal();
+	};
 </script>
