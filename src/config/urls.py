@@ -54,7 +54,7 @@ urlpatterns = [
     path("reply/delete/confirm/", views.reply_delete_confirm, name="reply_delete_confirm"),
 
     # レス削除処理追加
-    path("reply/<uuid:thread_id>/delete/<uuid:reply_id>/",
+    path("reply/delete/",
          reply_delete_views.reply_delete,
          name="reply_delete"),
 

@@ -1,16 +1,35 @@
 from django.shortcuts import render
 from ..models import Thread, Reply
 from django.shortcuts import redirect, get_object_or_404
+from django.http import HttpResponseBadRequest
+from uuid import UUID
 
 # 指定された文字列を返すフレームワーク
 from django.contrib import messages
 
 # レス削除（現在の仕様では誰でも消せるので認証過程は割愛）
-def reply_delete(request, thread_id, reply_id):
+# と思ったがURLからUUIDを渡さない形、POSTで取得する仕様に変更(今後の仕様変更に備えて)
+# スレッドIDとレスIDを引数から削除
+def reply_delete(request):
 
     # POSTリクエストでなければリダイレクト
     if request.method != "POST":
         return redirect("reply", thread_id=thread_id)
+
+    # POSTデータからUUIDを取得(不正な削除処理対策を追記、～32行目)
+    thread_id = request.POST.get("thread_id")
+    reply_id = request.POST.get("reply_id")
+
+    # UUIDが送信されていない場合
+    if not thread_id or not reply_id:
+        return HttpResponseBadRequest("削除対象が指定されていません")
+
+    # UUIDの形式として正しいか確認
+    try:
+        thread_id = UUID(thread_id)
+        reply_id = UUID(reply_id)
+    except(ValueError, TypeError):
+        return HttpResponseBadRequest("不正なIDです。")
 
     # 対象スレッドの取得
     # 下記ショートカットで指定された1件を抽出する（今回は親スレと付随するレスID）
@@ -32,7 +51,7 @@ def reply_delete(request, thread_id, reply_id):
     if reply.number == 1:
 
         # エラー時は以下の文言をreply.htmlに渡す
-        messages.error = (request, "親レスは削除できません。")
+        messages.error(request, "親レスは削除できません。")
         return redirect("reply", thread_id=thread_id)
 
     # レスを物理削除
