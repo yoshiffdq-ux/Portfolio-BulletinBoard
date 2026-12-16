@@ -42,8 +42,8 @@ class Thread(models.Model):
     title = models.CharField(max_length=100, db_comment="タイトル")
     # 作成日時 created_dtm TIMESTAMPTZ NN 現在日時
     created_dtm = models.DateTimeField(default=timezone.now, db_comment="作成日時")
-    # 更新日時 updated_dtm TIMESTAMPTZ なし NULL
-    updated_dtm = models.DateTimeField(null=True, blank=True, db_comment="更新日時")
+    # 更新日時 updated_dtm TIMESTAMPTZ NN 作成日時
+    updated_dtm = models.DateTimeField(default=timezone.now, db_comment="更新日時")
     # 削除日時 deleted_dtm TIMESTAMPTZ なし NULL
     deleted_dtm = models.DateTimeField(null=True, blank=True, db_comment="削除日時")
     # 削除済みフラグ is_deleted BOOLEAN NN FALSE
