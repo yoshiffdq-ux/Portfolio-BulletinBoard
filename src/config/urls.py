@@ -38,8 +38,10 @@ urlpatterns = [
     # スレッド投稿確認ダイアログ（入れ子で書く場合は不要なので削除してください。）
     path("thread/post/confirm/", thread_post_views.thread_post_confirm, name="thread_post_confirm"),
     
-    # スレッド削除処理
-    path("thread/<uuid:thread_id>/delete/", thread_delete_views.thread_delete, name="thread_delete"),
+    # スレッド削除処理(UUID削除)
+    path("thread/delete/",
+         thread_delete_views.thread_delete,
+         name="thread_delete"),
 
     # スレッド削除確認ダイアログ（表示確認）
     path("thread/delete/confirm/", views.thread_delete_confirm, name="thread_delete_confirm"),
