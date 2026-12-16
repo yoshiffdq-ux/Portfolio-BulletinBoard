@@ -1,51 +1,56 @@
 <!-- スレッド削除確認ダイアログ -->
 <dialog id="thread-delete-dialog">
-  <div class="drag-handle" id="dragHandle">
-    <p>スレッドを削除しますか？</p>
+	<div class="drag-handle" id="dragHandle">
+		<p>スレッドを削除しますか？</p>
 
-    <form method="post" id="thread-delete-form">
-	  {% csrf_token %}
-      <center>
-        <button type="submit">はい</button> 
-        <button id="thread-delete-closeBtn"type="button"  onclick="document.getElementById('thread-delete-dialog').close()">いいえ</button>
-      </center>
-    </form>
-  </div>
-</dialog>  
+		<form method="post" id="thread-delete-form">
+			{% csrf_token %}
+
+			<!-- UUIDを格納するhidden form -->
+			<input type="hidden" name="thread_id" id="delete-thread-id">
+
+			<center>
+				<button type="submit">はい</button>
+				<button id="thread-delete-closeBtn" type="button"
+					onclick="document.getElementById('thread-delete-dialog').close()">
+					いいえ</button>
+			</center>
+		</form>
+	</div>
+</dialog>
 
 <!-- ダイアログを表示させるボタンを非表示にする -->
 <button id="thread-delete-Btn" style="display: none;">ダイアログ表示</button>
 
 <script>
 
-    	// スレッド削除確認ダイアログ
+	// スレッド削除確認ダイアログ
+	// 削除対象をIDを引数にして特定
+	// thread.htmlの削除ボタンに以下の関数を呼び出すonclickを設定
+	window.openThreadDeleteDialog = function (thread_id) {
+		// ≒ public void openThreadDeleteDialog(String threadId){}
 
-	      // HTMLの挿入が完了してから、要素の取得とイベント登録を行う
-	      const threadDialog = document.getElementById('thread-delete-dialog'); // 呼び出すページのダイアログ名
-	      const threadOpenBtn = document.getElementById('thread-delete-Btn'); // ダイアログを開くボタンの名称
-          const threadCloseBtn = document.getElementById('thread-delete-closeBtn'); // ダイアログを閉じるボタンの名称
-        // 削除フォームの要素取得
-	    const threadDeleteForm = document.getElementById('thread-delete-form');
+		// HTMLの挿入が完了してから、要素の取得とイベント登録を行う
+		const threadDeleteDialog = document.getElementById('thread-delete-dialog'); // 呼び出すページのダイアログ名
+		const dlgCloseBtn = document.getElementById('thread-delete-closeBtn'); // ダイアログを閉じるボタンの名称
+		// 削除フォームの要素取得
+		const threadDeleteForm = document.getElementById('thread-delete-form');
 
-		// 削除対象をIDを引数にして特定
-		// thread.htmlの削除ボタンに以下の関数を呼び出すonclickを設定
-		function openThreadDeleteDialog(thread_id){
-		  // ≒ public void openThreadDeleteDialog(String threadId){}
-		  
-		  // urls.pyに以下のURLの詳細を指定している、IDはUUID
-		  // ``はテンプレートリテラル、バックスタックで文字列に変数を入れる
-		  threadDeleteForm.action = `/thread/${thread_id}/delete/`;
-		  // ≒ Srting url = "/thread/" + threadId + "/delete/";
-  
-		  // モーダルとして開く
-		  threadDialog.showModal();
-		}
+		// UUID埋め込み処理
+		const deleteThreadId = document.getElementById("delete-thread-id");
 
-          // 閉じる
-	        threadCloseBtn.addEventListener('click', () => {
-	          threadDialog.close();
-	        });
-      </script>
-			
-			
+		// POST先の指定
+		threadDeleteForm.action = "/thread/delete/";
 
+		// UUIDをHidden項目に格納
+		deleteThreadId.value = thread_id;
+
+		// モーダルとして開く
+		threadDeleteDialog.showModal();
+	}
+
+	// 閉じる
+	dlgCloseBtn.addEventListener('click', () => {
+		threadDeleteDialog.close();
+	});
+</script>

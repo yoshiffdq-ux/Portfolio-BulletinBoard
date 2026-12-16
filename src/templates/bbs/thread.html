@@ -28,9 +28,9 @@
 
             <!-- ログインユーザー判定
                 ログイン中なら名前とログアウトボタンを表示-->
-             {% if user_id %}
-                <p>こんにちは！{{ login_user_name }} さん</p>
-    
+            {% if user_id %}
+            <p>こんにちは！{{ login_user_name }} さん</p>
+
             <!-- ログアウト処理
                 現段階でログアウト → ログインへの遷移はテストOK
                 DLGを噛ませる場合別途追記が必要 -->
@@ -41,13 +41,13 @@
 
             <!-- 未ログインならログインボタンを表示 -->
             {% else %}
-                <a href="{% url 'login' %}">
-                    <button>ログイン</button>
-                </a>
+            <a href="{% url 'login' %}">
+                <button>ログイン</button>
+            </a>
             {% endif %}
         </nav>
     </header>
-    
+
     <!-- 左メニューとメイン -->
     <div class="container">
         <!-- 左側メニュー -->
@@ -56,13 +56,11 @@
             <nav class="side-menu">
 
                 <!-- ログインユーザーのみ投稿できる機能 -->
-                 {% if user_id %}
-                    <form 
-                        action="{% url 'thread_post' %}"
-                        method="get" >
-                        <button>スレッドを投稿する</button>
-                    </form>
-                 {% endif %}
+                {% if user_id %}
+                <form action="{% url 'thread_post' %}" method="get">
+                    <button>スレッドを投稿する</button>
+                </form>
+                {% endif %}
             </nav>
         </aside>
         <!-- メイン(スレッド閲覧) -->
@@ -89,10 +87,13 @@
 
                     <!-- 削除ボタン -->
                     <!-- formタグなしでOK（type="button" を指定） -->
-                    <button type="button" onclick="openThreadDeleteDialog('{{ thread.thread_id }}')"
-                    class="delete-button">
-                                  削除
-                                   </button>
+                    <button type="button"
+                        onclick="openThreadDeleteDialog(
+                            '{{ thread.thread_id }}'
+                            )"
+                        class="delete-button">
+                        削除
+                    </button>
 
 
                 </div>
@@ -101,9 +102,9 @@
             </div>
 
         </main>
-  
-<!-- ここに外部HTMLが読み込まれる -->
-{% include "bbs/dialogs/thread_delete_confirm.html" %}
+
+        <!-- ここに外部HTMLが読み込まれる -->
+        {% include "bbs/dialogs/thread_delete_confirm.html" %}
 
 </body>
 
