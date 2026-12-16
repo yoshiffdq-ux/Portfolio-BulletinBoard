@@ -10,7 +10,7 @@
 </dialog>  
 
 <!-- ダイアログを表示させるボタンを非表示にする -->
-<button id="error-Btn" style="display: none;">ダイアログ表示</button>
+<!--<button id="error-Btn" style="display: none;">ダイアログ表示</button>-->
 
 <script>
 
@@ -18,16 +18,16 @@
 
 	      // HTMLの挿入が完了してから、要素の取得とイベント登録を行う
 	      const dialog = document.getElementById('error-dialog'); // 呼び出すページのダイアログ名
-	      const openBtn = document.getElementById('error-Btn'); // ダイアログを開くボタンの名称
+	      //const openBtn = document.getElementById('error-Btn'); // ダイアログを開くボタンの名称
           const closeBtn = document.getElementById('error-close-Btn'); // ダイアログを閉じるボタンの名称
 
 		  // エラーメッセージが入力されていたらダイアログを表示する。
 		  if ("{{ error }}" !== ""){
 			
 	        // モーダルとして開く
-	        openBtn.addEventListener('click', () => {
+	        //dialog.addEventListener('click', () => {
 	          dialog.showModal();
-	        });
+	        //});
 
             // 閉じる
 	        closeBtn.addEventListener('click', () => {
@@ -36,6 +36,6 @@
           }
 			
 			// システムが自動でダイアログを開くボタンを押す
-			openBtn.click();
+			//openBtn.click();
 
 </script>
