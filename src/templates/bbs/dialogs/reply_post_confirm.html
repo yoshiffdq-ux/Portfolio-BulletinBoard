@@ -7,25 +7,26 @@
       <meta name="viewport" content="width=device-width initial-scale=1.0">
       <link rel="stylesheet" href="{% static 'css/reply_post.css' %}">
 </head>
+
 <body>
 
-    <!-- 共有ヘッダーから取得-->
-    {% include "bbs/base.html" %}
+      <!-- 共有ヘッダーから取得-->
+      {% include "bbs/base.html" %}
 
       <div class="reply-container">
             <h1 class="title-line">レス投稿確認ダイアログ</h1>
 
-                  <p class="reply-post">以下の内容でレス投稿をします</p>
-                  <p class="reply-body">{{ body }}</p>
+            <p class="reply-post">以下の内容でレス投稿をします</p>
+            <p class="reply-body">{{ body }}</p>
 
-                  <form action="{% url 'reply_post_confirm' thread_id %}"
-                        method="post"
-                        class="confirm">
-                        {% csrf_token %}
-                        <input type="hidden" name="body" value="{{ body }}">
-                        <button type="submit" class="btn">確認</button>
-                  </form>
+            <form action="{% url 'reply_post_confirm' thread_id %}" method="post" class="confirm">
+                  {% csrf_token %}
+                  <input type="hidden" name="body" value="{{ body }}">
+                  <button type="submit" class="btn">確認</button>
+                  <!-- ボタン（フォーム内なら type="button" 必須） -->
+                  <button type="button" onclick="history.back()" class="btn">戻る</button>
+            </form>
       </div>
 </body>
-</html>
 
+</html>
