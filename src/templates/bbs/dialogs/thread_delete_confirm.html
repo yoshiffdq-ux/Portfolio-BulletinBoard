@@ -5,6 +5,7 @@
 
     <form method="post" id="thread-delete-form">
 	  {% csrf_token %}
+	  <input type="hidden" name="thread_id" id="thread_id">
       <center>
         <button type="submit">はい</button> 
         <button id="thread-delete-closeBtn"type="button"  onclick="document.getElementById('thread-delete-dialog').close()">いいえ</button>
@@ -24,18 +25,29 @@
 	      const threadDialog = document.getElementById('thread-delete-dialog'); // 呼び出すページのダイアログ名
 	      const threadOpenBtn = document.getElementById('thread-delete-Btn'); // ダイアログを開くボタンの名称
           const threadCloseBtn = document.getElementById('thread-delete-closeBtn'); // ダイアログを閉じるボタンの名称
-        // 削除フォームの要素取得
-	    const threadDeleteForm = document.getElementById('thread-delete-form');
+		  // 隠しinput要素を取得
+          const threadIdInput = document.getElementById('thread_id');
+          // 削除フォームの要素取得
+	      const threadDeleteForm = document.getElementById('thread-delete-form');
+
+		
+
 
 		// 削除対象をIDを引数にして特定
 		// thread.htmlの削除ボタンに以下の関数を呼び出すonclickを設定
 		function openThreadDeleteDialog(thread_id){
+
 		  // ≒ public void openThreadDeleteDialog(String threadId){}
 		  
 		  // urls.pyに以下のURLの詳細を指定している、IDはUUID
 		  // ``はテンプレートリテラル、バックスタックで文字列に変数を入れる
-		  threadDeleteForm.action = `/thread/${thread_id}/delete/`;
+		  threadDeleteForm.action = `/thread/delete/`;
+		  document.getElementById('thread_id').value = thread_id;
 		  // ≒ Srting url = "/thread/" + threadId + "/delete/";
+
+		  // 2. 隠しinputのvalueに、クリックされたスレッドのIDをセット（重要！）
+          threadIdInput.value = thread_id;
+
   
 		  // モーダルとして開く
 		  threadDialog.showModal();
