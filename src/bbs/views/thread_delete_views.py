@@ -5,13 +5,14 @@ from ..models import Thread,Reply
 
 # スレッド削除(物理削除)
 @require_POST
-def thread_delete(request,thread_id):
-
-     # URLから受け取った thread_id で削除対象のスレッドを取得する
-      thread = get_object_or_404(Thread, pk=thread_id)
+def thread_delete(request):
+    
+   # POST送信された thread_id を取得
+    thread_id = request.POST.get("thread_id")
+    thread = get_object_or_404(Thread,pk=thread_id)
 
     # トランザクションを使用してスレッドと関連するレスを削除
-      with transaction.atomic():
+    with transaction.atomic():
         # 関連するレスを削除
         Reply.objects.filter(thread=thread).delete()
         # スレッドを削除
@@ -19,6 +20,6 @@ def thread_delete(request,thread_id):
 
      
     # スレッド一覧画面へ戻る
-      return redirect("thread") 
+    return redirect("thread") 
 
    
