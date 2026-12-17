@@ -10,6 +10,7 @@ from bbs.views import thread_delete_views
 from bbs.views import reply_views
 from bbs.views import reply_post_views
 from bbs.views import reply_delete_views
+from bbs.views import session_views
 from django.contrib import admin
 
 urlpatterns = [
@@ -76,6 +77,6 @@ urlpatterns = [
          name="reply_post"),
 
     # セッション情報取得
-    path("session/", views.get_session, name="get_session"),
+    path("session/", session_views.get_session, name="get_session"),
      
 ]
