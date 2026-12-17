@@ -57,22 +57,27 @@
                 const login_name = (data.user_name);
                 const id = (data.user_id);
 
-                // 現在の状態がログインかログアウトか判定する
-                if(id != null){
-                    // ログイン状態、ログインユーザー名を表示
-                    const userBtn = document.getElementById('user-name-display');
-                    userBtn.style.display = '';
-                    document.getElementById('user-name-display').textContent = `こんにちは！${login_name} さん`;
+                // 現在表示しているページがログイン画面ならログインボタンを表示しない
+                const currentUrl = window.location.href;
+                if(currentUrl != "http://127.0.0.1:8000/login/"){
 
-                    // ログアウトボタンを非表示から表示に切り替え
-                    const displayBtn = document.getElementById('logout');
-                    displayBtn.style.display = '';
+                    // 現在の状態がログインかログアウトか判定する
+                    if(id != null){
+                        // ログイン状態、ログインユーザー名を表示
+                        const userBtn = document.getElementById('user-name-display');
+                        userBtn.style.display = '';
+                        document.getElementById('user-name-display').textContent = `こんにちは！${login_name} さん`;
 
-                // ログアウト状態
-                } else {
-                    // ログインボタンを非表示から表示に切り替え
-                    const displayBtn = document.getElementById('login');
-                    displayBtn.style.display = '';
+                        // ログアウトボタンを非表示から表示に切り替え
+                        const displayBtn = document.getElementById('logout');
+                        displayBtn.style.display = '';
+
+                    // ログアウト状態
+                    } else {
+                        // ログインボタンを非表示から表示に切り替え
+                        const displayBtn = document.getElementById('login');
+                        displayBtn.style.display = '';
+                    }
                 }
 
             } catch (error) {
