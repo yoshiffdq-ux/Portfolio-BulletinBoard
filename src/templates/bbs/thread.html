@@ -15,39 +15,7 @@
 
     <!-- 共有ヘッダーから取得-->
     {% include "bbs/base.html" %}
-
-    <!-- ログイン＆アウトのボタンのON/OFFをif文で分岐
-         スレッド新規投稿ボタンも同様にログイン状態でのみ出現します -->
-    <header>
-        <nav>
-            <!-- 現段階ではHOMEページの定義がされていないため、
-                thread.html に遷移でUI上は何も変化がないです -->
-            <a href="{% url 'thread' %}">
-                　<button>ホーム</button>
-            </a>
-
-            <!-- ログインユーザー判定
-                ログイン中なら名前とログアウトボタンを表示-->
-             {% if user_id %}
-                <p>こんにちは！{{ login_user_name }} さん</p>
-    
-            <!-- ログアウト処理
-                現段階でログアウト → ログインへの遷移はテストOK
-                DLGを噛ませる場合別途追記が必要 -->
-            <form action="{% url 'logout' %}" method="post">
-                {% csrf_token %}
-                <button type="submit">ログアウト</button>
-            </form>
-
-            <!-- 未ログインならログインボタンを表示 -->
-            {% else %}
-                <a href="{% url 'login' %}">
-                    <button>ログイン</button>
-                </a>
-            {% endif %}
-        </nav>
-    </header>
-    
+   
     <!-- 左メニューとメイン -->
     <div class="container">
         <!-- 左側メニュー -->
@@ -88,12 +56,17 @@
                     <span class="thread-date">{{ thread.created_dtm }}</span>
 
                     <!-- 削除ボタン -->
-                    <!-- formタグなしでOK（type="button" を指定） -->
-                    <button type="button" onclick="openThreadDeleteDialog('{{ thread.thread_id }}')"
-                    class="delete-button">
-                                  削除
-                                   </button>
-
+                    <!--削除先-->
+                    <form action="{% url 'thread_delete' thread.thread_id %}" method="POST">
+                        {% csrf_token %}
+                        <!--削除先にIDを持たせる-->
+                        <button type="submit" 
+                                name="thread_id" 
+                                value="{{ thread.thread_id }}" 
+                                class="delete-button">
+                            削除
+                        </button>
+                    </form>
 
                 </div>
                 {% endfor %}
@@ -101,10 +74,6 @@
             </div>
 
         </main>
-  
-<!-- ここに外部HTMLが読み込まれる -->
-{% include "bbs/dialogs/thread_delete_confirm.html" %}
-
 </body>
 
 </html>
