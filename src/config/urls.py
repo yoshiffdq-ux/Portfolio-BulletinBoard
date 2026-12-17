@@ -74,4 +74,8 @@ urlpatterns = [
     path("reply/<uuid:thread_id>/post/",
          reply_post_views.reply_post,
          name="reply_post"),
+
+    # セッション情報取得
+    path("session/", views.get_session, name="get_session"),
+     
 ]
