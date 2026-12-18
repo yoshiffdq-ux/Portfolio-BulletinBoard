@@ -29,11 +29,12 @@
             {% csrf_token %}
             <input type="hidden" name="title" value="{{ title }}">
             <input type="hidden" name="body" value="{{ body }}">
-            <button type="submit" class="btn">確認</button>
+            <button type="submit" class="btn">はい</button>
             <button type="button" 
                 onclick="history.back()"
                 class="btn">
-                戻る</button>
+                いいえ
+                </button>
         </form>
     </div>
 </body>
