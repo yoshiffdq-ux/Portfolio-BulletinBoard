@@ -1,4 +1,4 @@
-@startuml
+@startuml UC-02
 title ログアウトするUC-02
 | ユーザー |
 : ログアウトする;
