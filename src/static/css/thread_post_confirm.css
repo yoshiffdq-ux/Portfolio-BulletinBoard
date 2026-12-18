@@ -5,14 +5,10 @@ body {
     background-color: #f4f6f9;
     margin: 0;
     min-height: 100vh;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 /* 確認画面 */
-.container {
+.reply-container {
     box-sizing: border-box;
     background-color: white;
     width: 90%;
@@ -20,6 +16,7 @@ body {
     padding: 35px;
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: 40px auto;
 }
 
 /* 見出し */
@@ -61,9 +58,10 @@ body {
 }
 
 /* ボタン配置 */
-form {
+.confirm {
     display: flex;
     justify-content: center;
+    gap: 20px;
 }
 
 /* 確認ボタン */

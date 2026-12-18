@@ -14,7 +14,7 @@
     <!-- 共有ヘッダーから取得-->
     {% include "bbs/base.html" %}
 
-    <div class="container">
+    <div class="reply-container">
         <h1 class="headline">以下の内容でよろしいですか？</h1>
             <p>タイトル</p>
             <p class="title-line">{{ title }}</p>
@@ -23,7 +23,8 @@
 
         <form 
             action="{% url 'thread_post_confirm' %}"
-            method="post">
+            method="post"
+            class="confirm">
             
             {% csrf_token %}
             <input type="hidden" name="title" value="{{ title }}">
