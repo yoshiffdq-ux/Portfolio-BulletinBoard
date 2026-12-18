@@ -1,6 +1,6 @@
 @startuml
 
-title 画面遷移図 Ver.1
+title 画面遷移図 Ver.2
 
 skinparam shadowing false
 
@@ -20,6 +20,10 @@ state "SCR-04 レス一覧画面" as ReplyList {
     state "DLG-03 レス削除確認" as ReplyDeleteConfirm
 }
 
+state "SCR-05 スレッド投稿確認画面" as ThreadPostConfirm
+
+state "SCR-06 レス投稿確認画面" as ReplyPostConfirm
+
 ' ========================================
 ' 初期表示
 ' ========================================
@@ -30,19 +34,20 @@ state "SCR-04 レス一覧画面" as ReplyList {
 ' 認証管理
 ' ========================================
 
-Home --> Login : ログインボタン押下
 Login --> Home : ログイン成功
-Login --> Login : ログイン失敗（DLG-06表示）
+Login --> Login : ログイン失敗（DLG-04表示）
 
 ' ========================================
 ' スレッド管理
 ' ========================================
 
 Home --> ThreadPost : 新規投稿ボタン押下
-ThreadPost --> Home : スレッド投稿成功
-ThreadPost --> ThreadPost : スレッド投稿失敗（DLG-06表示）
+ThreadPost --> ThreadPostConfirm : 投稿ボタン押下
+ThreadPostConfirm --> ThreadPost : いいえボタン押下
+ThreadPostConfirm --> Home : はいボタン押下・スレッド投稿成功
+ThreadPostConfirm --> ThreadPostConfirm : スレッド投稿失敗（DLG-04表示）
 
-Home --> Home : ・スレッド削除成功\n・スレッド削除失敗（DLG-06表示）\n・レス閲覧失敗（DLG-06表示）
+Home --> Home : ・スレッド削除成功\n・スレッド削除失敗（DLG-04表示）\n・レス閲覧失敗（DLG-04表示）
 
 Home --> ReplyList : スレッド選択・レス閲覧成功
 
@@ -51,9 +56,13 @@ Home --> ReplyList : スレッド選択・レス閲覧成功
 ' レス管理
 ' ========================================
 
-ReplyList --> Home : レス閲覧失敗（DLG-06表示）
+ReplyList --> Home : レス閲覧失敗（DLG-04表示）
 
-ReplyList --> ReplyList : ・レス投稿成功\n・レス投稿失敗（DLG-06表示）\n・レス削除成功\n・レス削除失敗（DLG-06表示）
+ReplyList --> ReplyPostConfirm : 投稿ボタン押下
+ReplyPostConfirm --> ReplyList : いいえボタン押下\nはいボタン押下・レス投稿成功
+ReplyPostConfirm --> ReplyPostConfirm : レス投稿失敗（DLG-04表示）
+
+ReplyList --> ReplyList : ・レス削除成功\n・レス削除失敗（DLG-04表示）
 
 ' ========================================
 ' 共通画面遷移
@@ -69,10 +78,10 @@ legend bottom
 
     【共通埋め込みダイアログ】
     DLG-01 ログアウト確認
-    DLG-06 共通エラー（error.html）
+    DLG-04 共通エラー（error.html）
 
     【共通エラー表示】
-    error_message受信時 → DLG-06表示
+    error_message受信時 → DLG-04表示
     OKボタン押下 → ダイアログを閉じる（画面遷移なし）
 endlegend
 
