@@ -11,7 +11,8 @@
 </head>
 
 <body>
- <!-- ログイン＆アウトのボタンのON/OFFをif文で分岐
+    {% include "bbs/dialogs/logout_confirm.html" %}
+    <!-- ログイン＆アウトのボタンのON/OFFをif文で分岐
          スレッド新規投稿ボタンも同様にログイン状態でのみ出現します -->
     <header>
         <nav>
@@ -23,13 +24,10 @@
 
             <p id="user-name-display" style="display: none;"></p>
 
-            <!-- ログアウト処理
-                現段階でログアウト → ログインへの遷移はテストOK
-                DLGを噛ませる場合別途追記が必要 -->
-            <form action="{% url 'logout' %}" method="post">
-                {% csrf_token %}
-                <button type="submit" id="logout" style="display: none;">ログアウト</button>
-            </form>
+            <!-- ログアウト処理　-->
+            <button type="button" id="logout" onclick="document.getElementById('logout-dialog').showModal();"  style="display: none;">
+                ログアウト
+            </button>
 
             <!-- 未ログインならログインボタンを表示 -->
             <a href="{% url 'login' %}">
@@ -59,10 +57,10 @@
 
                 // 現在表示しているページがログイン画面ならログインボタンを表示しない
                 const currentUrl = window.location.href;
-                if(currentUrl != "http://127.0.0.1:8000/login/"){
+                if (currentUrl != "http://127.0.0.1:8000/login/") {
 
                     // 現在の状態がログインかログアウトか判定する
-                    if(id != null){
+                    if (id != null) {
                         // ログイン状態、ログインユーザー名を表示
                         const userBtn = document.getElementById('user-name-display');
                         userBtn.style.display = '';
@@ -72,7 +70,7 @@
                         const displayBtn = document.getElementById('logout');
                         displayBtn.style.display = '';
 
-                    // ログアウト状態
+                        // ログアウト状態
                     } else {
                         // ログインボタンを非表示から表示に切り替え
                         const displayBtn = document.getElementById('login');
@@ -82,10 +80,11 @@
 
             } catch (error) {
                 console.error('取得に失敗しました:', error);
-             }
+            }
         }
         fetchData();
 
     </script>
 </body>
+
 </html>
