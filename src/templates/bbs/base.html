@@ -57,7 +57,8 @@
 
                 // 現在表示しているページがログイン画面ならログインボタンを表示しない
                 const currentUrl = window.location.href;
-                if (currentUrl != "http://127.0.0.1:8000/login/") {
+                if (currentUrl != "http://127.0.0.1:8000/login/" && currentUrl != "http://172.16.26.15:8080/login/")
+                {
 
                     // 現在の状態がログインかログアウトか判定する
                     if (id != null) {
