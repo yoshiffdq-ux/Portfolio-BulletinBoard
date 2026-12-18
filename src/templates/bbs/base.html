@@ -24,13 +24,7 @@
 
             <p id="user-name-display" style="display: none;"></p>
 
-            <!-- ログアウト処理
-                現段階でログアウト → ログインへの遷移はテストOK
-                DLGを噛ませる場合別途追記が必要 -->
-            <!-- <form action="{% url 'logout' %}" method="post">
-                {% csrf_token %}
-                <button type="submit" id="logout" style="display: none;">ログアウト</button>
-            </form> -->
+            <!-- ログアウト処理　-->
             <button type="button" id="logout" onclick="document.getElementById('logout-dialog').showModal();"  style="display: none;">
                 ログアウト
             </button>
