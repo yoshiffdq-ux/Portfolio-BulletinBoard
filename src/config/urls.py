@@ -83,4 +83,7 @@ urlpatterns = [
      # index.htmlからTOPページへ移動
      path("index/", index_views.index, name="index"),
      
+     # "/"からTOPページへ移動
+     path("", index_views.index, name="index"),
+
 ]
