@@ -11,6 +11,7 @@ from bbs.views import reply_views
 from bbs.views import reply_post_views
 from bbs.views import reply_delete_views
 from bbs.views import session_views
+from bbs.views import index_views
 from django.contrib import admin
 
 urlpatterns = [
@@ -78,5 +79,8 @@ urlpatterns = [
 
     # セッション情報取得
     path("session/", session_views.get_session, name="get_session"),
+
+     # index.htmlからTOPページへ移動
+     path("index/", index_views.index, name="index"),
      
 ]
