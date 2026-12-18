@@ -22,9 +22,9 @@
             <form action="{% url 'reply_post_confirm' thread_id %}" method="post" class="confirm">
                   {% csrf_token %}
                   <input type="hidden" name="body" value="{{ body }}">
-                  <button type="submit" class="btn">確認</button>
+                  <button type="submit" class="btn">はい</button>
                   <!-- ボタン（フォーム内なら type="button" 必須） -->
-                  <button type="button" onclick="history.back()" class="btn">戻る</button>
+                  <button type="button" onclick="history.back()" class="btn">いいえ</button>
             </form>
       </div>
 </body>
