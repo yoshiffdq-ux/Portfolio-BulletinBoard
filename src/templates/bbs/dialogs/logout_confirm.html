@@ -19,15 +19,15 @@
 	// ログアウト確認ダイアログ
 
 	// HTMLの挿入が完了してから、要素の取得とイベント登録を行う
-	const dialog = document.getElementById('logout-dialog'); // 呼び出すページのダイアログ名
-	const closeBtn = document.getElementById('logout-close-Btn'); // ダイアログを閉じるボタンの名称
+	const logoutDialog = document.getElementById('logout-dialog'); // 呼び出すページのダイアログ名
+	const logoutCloseBtn = document.getElementById('logout-close-Btn'); // ダイアログを閉じるボタンの名称
 
 
 
 
 	// 閉じる
-	closeBtn.addEventListener('click', () => {
-		dialog.close();
+	logoutCloseBtn.addEventListener('click', () => {
+		logoutDialog.close();
 	});
 
 
