@@ -2,7 +2,7 @@
 
 ## 作成形式
 - PlantUML(原文) 
-- .png (99.diagrams 内に配置)
+- .png ([99.diagrams](../../99.diagrams/) 内に配置)
 
 ## CHANGELOG
 
