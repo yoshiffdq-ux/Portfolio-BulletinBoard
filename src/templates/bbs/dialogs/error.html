@@ -1,30 +1,29 @@
-
 <!-- エラーダイアログ -->
 <dialog id="error-dialog">
-<div class="drag-handle" id="dragHandle">
-  <p style="color: #f70404;">{{error}}</p>
-  <center>
-    <button id="error-close-Btn"type="button" onclick="document.getElementById('error-dialog').close()">OK</button>
-  </center>
-</div>
-</dialog>  
+	<div class="drag-handle" id="dragHandle">
+		<p style="color: #f70404;">{{error}}</p>
+		<center>
+			<button id="error-close-Btn" type="button"
+				onclick="document.getElementById('error-dialog').close()">OK</button>
+		</center>
+	</div>
+</dialog>
 
 <script>
 
-	      // HTMLの挿入が完了してから、要素の取得とイベント登録を行う
-	      const dialog = document.getElementById('error-dialog'); // 呼び出すページのダイアログ名
-          const closeBtn = document.getElementById('error-close-Btn'); // ダイアログを閉じるボタンの名称
+	// HTMLの挿入が完了してから、要素の取得とイベント登録を行う
+	const errorDialog = document.getElementById('error-dialog'); // 呼び出すページのダイアログ名
+	const errorCloseBtn = document.getElementById('error-close-Btn'); // ダイアログを閉じるボタンの名称
+	// エラーメッセージが入力されていたらダイアログを表示する。
+	if ("{{ error }}" !== "") {
 
-		  // エラーメッセージが入力されていたらダイアログを表示する。
-		  if ("{{ error }}" !== ""){
-			
-	        // モーダルとして開く
-	        dialog.showModal();
+		// モーダルとして開く
+		errorDialog.showModal();
 
-            // 閉じる
-	        closeBtn.addEventListener('click', () => {
-	          dialog.close();
-	        });
-          }
+		// 閉じる
+		errorCloseBtn.addEventListener('click', () => {
+			errorDialog.close();
+		});
+	}
 
 </script>

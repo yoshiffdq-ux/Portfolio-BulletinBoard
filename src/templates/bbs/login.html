@@ -12,15 +12,10 @@
     <body>
         <!-- 共有ヘッダーから取得-->
         {% include "bbs/base.html" %}
-
         <div class="login-container">
             <h1>ログイン情報入力</h1>
 
-            <!-- DLG表示にするかもしれない処理、一応書いた -->
-            {% if error %}
-                 {% include "bbs/dialogs/error.html" %}
-            {% endif %}
-
+            
             <form method="post">
 
                 <!-- DjangoのCSRF対策なるものらしい -->
