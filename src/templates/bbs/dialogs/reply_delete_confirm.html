@@ -13,12 +13,15 @@
 			<input type="hidden" name="reply_id" id="delete-reply-id">
 
 			<center>
-				<button type="submit">はい</button>
+				<button type="submit" id="delete-submit">はい</button>
 
-				<button id="reply-delete-close-Btn" type="button" onclick="document.getElementById(
+				<button
+					id="reply-delete-close-Btn"
+					type="button"
+					onclick="document.getElementById(
 						'reply-delete-dialog'
-					).close()">
-					いいえ
+					).close()"
+					>いいえ
 				</button>
 
 			</center>
@@ -30,6 +33,7 @@
 <button id="reply-delete-Btn" style="display: none;">ダイアログ表示</button>
 
 <script>
+	console.log("useable?");
 	// レス削除確認ダイアログ
 
 	// URLが固定で削除対象を特定できないと怒られたので追記
@@ -60,10 +64,32 @@
 
 		// モーダルとして開く
 		replyDeleteDialog.showModal();
-	}
 
-	// 閉じる
-	closeButton.addEventListener('click', () => {
-		replyDeleteDialog.close();
+		// クローズボタンが処理外に出ていたので調整
+		closeButton.addEventListener('click', () => {
+			replyDeleteDialog.close();
+			console.log("close");
+		});
+	};
+
+	console.log("rapidFire");
+	// ボタン連打対策
+	document.addEventListener("DOMContentLoaded", () => {
+		const replyDeleteForm = document.getElementById("reply-delete-form");
+
+		if(!replyDeleteForm) return;
+
+		const replyDeleteSubmitButton = replyDeleteForm.querySelector(
+			"button[type = 'submit']"
+		);
+
+		if(!replyDeleteSubmitButton) return;
+
+		document.addEventListener("submit", () => {
+			replyDeleteSubmitButton.disabled = true;
+			replyDeleteSubmitButton.textContent = "削除なう";
+
+			console.log(replyDeleteSubmitButton.disabled);
+		});
 	});
 </script>

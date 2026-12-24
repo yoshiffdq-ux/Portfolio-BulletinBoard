@@ -10,7 +10,7 @@
 			<input type="hidden" name="thread_id" id="delete-thread-id">
 
 			<center>
-				<button type="submit">はい</button>
+				<button type="submit" id="delete-submit">はい</button>
 				<button id="thread-delete-closeBtn" type="button"
 					onclick="document.getElementById('thread-delete-dialog').close()">
 					いいえ</button>
@@ -47,10 +47,32 @@
 
 		// モーダルとして開く
 		threadDeleteDialog.showModal();
-	}
 
-	// 閉じる
-	dlgCloseBtn.addEventListener('click', () => {
-		threadDeleteDialog.close();
+		// レス同様、クローズボタンの配置不良
+		dlgCloseBtn.addEventListener('click', () => {
+			threadDeleteDialog.close();
+			console.log("close");
+		});
+	};
+
+	console.log("rapidFire");
+	// ボタン連打対策
+	document.addEventListener("DOMContentLoaded", () => {
+		const threadDeleteForm = document.getElementById("thread-delete-form");
+		
+		if(!threadDeleteForm) return;
+
+		const threadDeleteSubmitButton = threadDeleteForm.querySelector(
+			"button[type = 'submit']"
+		);
+
+		if(!threadDeleteSubmitButton) return;
+
+		threadDeleteForm.addEventListener("submit", () => {
+			threadDeleteSubmitButton.disabled = true;
+			threadDeleteSubmitButton.textContent = "削除なう";
+
+			console.log(threadDeleteSubmitButton.disabled);
+		});
 	});
 </script>

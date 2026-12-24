@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'css/thread_post_confirm.css' %}">
+    <script src="{% static 'js/anti_rapid_fire_posting.js' %}"></script>
     <title>投稿確認画面</title>
 </head>
 
@@ -24,12 +25,13 @@
         <form 
             action="{% url 'thread_post_confirm' %}"
             method="post"
-            class="confirm">
+            class="confirm"
+            id="post-confirm-form">
             
             {% csrf_token %}
             <input type="hidden" name="title" value="{{ title }}">
             <input type="hidden" name="body" value="{{ body }}">
-            <button type="submit" class="btn">はい</button>
+            <button type="submit" class="btn" id="post-submit">はい</button>
             <button type="button" 
                 onclick="history.back()"
                 class="btn">
