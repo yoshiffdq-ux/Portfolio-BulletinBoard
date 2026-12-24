@@ -38,6 +38,20 @@
         </nav>
     </header>
 
+    <!-- エラーメッセージ表示共有 -->
+     {% if messages %}
+        {% for message in messages %}
+            <p class="{{ messages.tag }}" style="color: red;">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endif %}
+
+    <!-- 例外処理用 (Django)対象子テンプレートが各々の処理を行いレンダリング対象に対して異なるHTML出力をする -->
+    <!-- ≒(Java)抽象メソッドを@Overrideする。そのための空の要素を用意 -->
+     {% block content %}
+     {% endblock %}
+
     <script>
 
         async function fetchData() {

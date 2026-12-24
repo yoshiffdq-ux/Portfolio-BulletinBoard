@@ -39,3 +39,11 @@ def reply_delete_confirm(request):
 def reply_post_error(request):
     context = {"error_message": "レスの投稿に失敗しました。"}
     return render(request, "bbs/dialogs/reply_post_error.html", context)
+
+# 例外処理
+def server_error(request):
+    return render(
+        request,
+        "bbs/dialogs/exception.html",
+        status=500,
+    )
