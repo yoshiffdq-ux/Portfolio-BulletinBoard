@@ -6,6 +6,7 @@
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width initial-scale=1.0">
       <link rel="stylesheet" href="{% static 'css/reply_post.css' %}">
+      <script src="{% static 'js/anti_rapid_fire_posting.js' %}"></script>
 </head>
 
 <body>
@@ -18,10 +19,15 @@
 
             <p class="reply-body">{{ body }}</p>
 
-            <form action="{% url 'reply_post_confirm' thread_id %}" method="post" class="confirm">
+            <form action=
+                  "{% url 'reply_post_confirm' thread_id %}"
+                  method="post"
+                  class="confirm"
+                  id="post-confirm-form"
+                  >
                   {% csrf_token %}
                   <input type="hidden" name="body" value="{{ body }}">
-                  <button type="submit" class="btn">はい</button>
+                  <button type="submit" class="btn" id="post-submit">はい</button>
                   <!-- ボタン（フォーム内なら type="button" 必須） -->
                   <button type="button" onclick="history.back()" class="btn">いいえ</button>
             </form>
