@@ -3,36 +3,39 @@
 
 <!DOCTYPE html>
 <html lang="ja">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="initial-scale=1, width=device-width"> 
-        <title>ログイン</title>
-        <link rel="stylesheet" href="{% static 'css/login.css' %}">
-    </head>
-    <body>
-        <!-- 共有ヘッダーから取得-->
-        {% include "bbs/base.html" %}
-        <div class="login-container">
-            <h1>BBS</h1>
 
-            
-            <form method="post">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width">
+    <title>ログイン</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <script src="{% static 'js/validation.js' %}" defer></script>
+    <script src="{% static 'js/login.js' %}" defer></script>
+</head>
 
-                <!-- DjangoのCSRF対策なるものらしい -->
-                {% csrf_token %}
+<body>
+    <!-- 共有ヘッダーから取得-->
+    {% include "bbs/base.html" %}
+    <div class="login-container">
+        <h1>BBS</h1>
 
-                <div class="form-group">
-                    <label for="id">ID</lable>
-                    <input type="text" id="id" name="id" required>
-                </div>
+        <!-- フォームのhtml既存のバリテーション処理を無効化する
+         インップと無いの最大文字数を定義する　#157 -->
+        <form method="post" novalidate>
 
-                <div class="form-group">
-                    <label for="pass">パスワード</label>
-                    <input type="password" id="pass" name="pass" required>
-                </div>
-
+            <!-- DjangoのCSRF対策なるものらしい -->
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id">ID</lable>
+                    <input type="text" id="id" name="id" maxlength="25" required>
+            </div>
+            <div class="form-group">
+                <label for="pass">パスワード</label>
+                <input type="password" id="pass" name="pass" maxlength="64" required>
+            </div>
             <button type="submit">ログイン</button>
         </form>
     </div>
 </body>
+
 </html>

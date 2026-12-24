@@ -2,47 +2,51 @@
 
 <!DOCTYPE html>
 <html lang="ja">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="initial-scale=1, width=device-width"> 
-        <title>レス一覧</title>
-        <link rel="stylesheet" href="{% static 'css/reply.css' %}">
-    </head>
-    <body>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width">
+    <title>レス一覧</title>
+    <link rel="stylesheet" href="{% static 'css/reply.css' %}">
+    <script src="{% static 'js/validation.js' %}" defer></script>
+    <script src="{% static 'js/reply_post.js' %}" defer></script>
+</head>
+
+<body>
 
     <!-- 共有ヘッダーから取得-->
     {% include "bbs/base.html" %}
 
-        <div class="login-container">
+    <div class="login-container">
 
-            <!-- スレッド情報 -->
-            <div class="thread-info">
-                <h2>{{ thread.title }}</h2>
-                <p>投稿者：{{ thread.user.name }}</p>
-                <p>投稿日：{{ thread.created_dtm }}</p>
-            </div>
+        <!-- スレッド情報 -->
+        <div class="thread-info">
+            <h2>{{ thread.title }}</h2>
+            <p>投稿者：{{ thread.user.name }}</p>
+            <p>投稿日：{{ thread.created_dtm }}</p>
+        </div>
 
-            <!-- エラーメッセージがあるときだけ表示 -->
-            {% if messages %}
-                {% for message in messages %}
-                    <p>{{ message }}</p>
-                {% endfor %}
-            {% endif %}
+        <!-- エラーメッセージがあるときだけ表示 -->
+        {% if messages %}
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+        {% endif %}
 
-            <!-- レス一覧 -->
-            <div class="reply-list">
-                {% for reply in replies %}
+        <!-- レス一覧 -->
+        <div class="reply-list">
+            {% for reply in replies %}
 
-                <div class="reply-item">
+            <div class="reply-item">
 
-                    <p class="reply-number">
-                        レス番号：{{ reply.number }} 
-                    </p>
+                <p class="reply-number">
+                    レス番号：{{ reply.number }}
+                </p>
 
-                    <p class="reply-user">
-                        投稿者：{{ reply.user.name }} 
-                    </p>
-                <div class="reply-content">    
+                <p class="reply-user">
+                    投稿者：{{ reply.user.name }}
+                </p>
+                <div class="reply-content">
                     <p class="reply-body">
                         本文：{{ reply.body }}
                     </p>
@@ -50,55 +54,49 @@
                     <!-- スレ主以外のレスに削除ボタンを表示 -->
                     {% if reply.number != 1 %}
 
-                        <!-- ボタンOnclickでダイアログを呼び出す
+                    <!-- ボタンOnclickでダイアログを呼び出す
                              スレッド&レスIDごとに処理を行う -->
-                        <button 
-                            type="button"
-                            class="delete-btn"
-                            onclick="openReplyDeleteDialog(
+                    <button type="button" class="delete-btn" onclick="openReplyDeleteDialog(
                                 '{{ thread.thread_id }}',
                                 '{{ reply.reply_id }}'
                             )">
-                            削除</button>
+                        削除</button>
                     {% endif %}
                 </div>
             </div>
-        {% endfor %}    
-    </div>
-            
-            <!-- レス投稿画面 -->
-            <div class="post-container">
-                <h2>レス投稿</h2>
-
-                <!-- ログインユーザーの判定と名前の自動入力 -->
-                {% if login_user %}
-                    <p class="login-user">
-                        投稿者：{{ login_user.name}} 
-                    </p>
-                    
-                    <form 
-                        action="{% url 'reply_post' thread.thread_id %}"
-                        method="post">
-                        {% csrf_token %}
-                        <!-- textareaの閉じタグ不良で
-                         余計な空白がDefaultで入っていたのを修正 -->
-                        <textarea name="body" 
-                                  placeholder="本文を入力してください"
-                                  required></textarea>
-                        <button type="submit">投稿</button>
-                    </form>
-
-                {% else %}
-                    <p class="login-message">
-                        レス投稿にはログインが必要です。
-                    </p>
-                    <a href="{% url 'login' %}">ログイン</a>
-                {% endif %}
-            </div>
+            {% endfor %}
         </div>
 
-        <!-- レス削除確認DLG -->
-        <!-- settings.pyのBASEDIRから見た相対パス（現在はsrc/templatesが基準地点） -->
-        {% include "bbs/dialogs/reply_delete_confirm.html" %}
-    </body>
+        <!-- レス投稿画面 -->
+        <div class="post-container">
+            <h2>レス投稿</h2>
+
+            <!-- ログインユーザーの判定と名前の自動入力 -->
+            {% if login_user %}
+            <p class="login-user">
+                投稿者：{{ login_user.name}}
+            </p>
+
+            <form action="{% url 'reply_post' thread.thread_id %}" method="post" novalidate>
+                {% csrf_token %}
+                <!-- textareaの閉じタグ不良で
+                         余計な空白がDefaultで入っていたのを修正 -->
+                <textarea name="body" id="reply-body" placeholder="本文を入力してください"  maxlength="2000" required></textarea>
+                <button type="submit">投稿</button>
+            </form>
+
+            {% else %}
+            <p class="login-message">
+                レス投稿にはログインが必要です。
+            </p>
+            <a href="{% url 'login' %}">ログイン</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- レス削除確認DLG -->
+    <!-- settings.pyのBASEDIRから見た相対パス（現在はsrc/templatesが基準地点） -->
+    {% include "bbs/dialogs/reply_delete_confirm.html" %}
+</body>
+
 </html>
