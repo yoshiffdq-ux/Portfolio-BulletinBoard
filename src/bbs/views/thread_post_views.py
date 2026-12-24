@@ -4,6 +4,7 @@ from ..models import Thread, Reply, User
 
 # DB登録時、Reply 側の登録失敗時に Thread だけ登録されるのを避けるインポート
 from django.db import transaction
+from django.contrib import messages
 
 def thread_post(request):
     user_id = request.session.get("user_id")
@@ -79,22 +80,39 @@ def thread_post_confirm(request):
         return redirect("thread_post_error")
 
     # 新しいオブジェクトを生成して入力値をDBに登録
+
+    # 同一タイトルの登録防止
+    if Thread.objects.filter(
+        title=title,
+    ).exists():
+        messages.error(request, "タイトルが重複しています")
+        return redirect("thread_post")
+
     # トランザクション処理で例外回避
-    with transaction.atomic():
+    try:
+        with transaction.atomic():
+            # 例外処理用テスト文(exception.htmlへの遷移テストの際にコメントアウト解除してください)
+            # raise Exception("Exception test")
 
-        new_thread=Thread.objects.create(
-            user=user,
-            title=title,
-        )
+            new_thread=Thread.objects.create(
+                user=user,
+                title=title,
+            )
 
-        # Reply の thread は new_thread の FK で参照する
-        # スレッド新規投稿のレス番号 number は必ず 1 になる
-        Reply.objects.create(
-            thread=new_thread,
-            user=user,
-            number=1,
-            body=body,
-        )
+            # Reply の thread は new_thread の FK で参照する
+            # スレッド新規投稿のレス番号 number は必ず 1 になる
+            Reply.objects.create(
+                thread=new_thread,
+                user=user,
+                number=1,
+                body=body,
+            )
+    except Exception:
+        return render(
+            request, 
+            "bbs/dialogs/exception.html",
+            status=500
+            )
 
     # 全ての作業完了後はスレッド一覧画面へ
     return redirect("thread")

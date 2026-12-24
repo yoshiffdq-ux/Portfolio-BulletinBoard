@@ -1,0 +1,8 @@
+<!-- データ操作関連のエラーダイアログ -->
+{% extends "bbs/base.html" %}
+
+{% block content %}
+    <h2>予期せぬエラーが発生しました。</h2>
+    <p>ホーム画面に戻ります。</p>
+    <a href="{% url 'index' %}">戻る</a>
+{% endblock %}

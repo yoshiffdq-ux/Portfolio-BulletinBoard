@@ -12,7 +12,7 @@ from bbs.views import reply_post_views
 from bbs.views import reply_delete_views
 from bbs.views import session_views
 from bbs.views import index_views
-from django.contrib import admin
+from healthcheck import views as healthcheck_views
 
 urlpatterns = [
     # テスト用遷移ページ
@@ -86,4 +86,12 @@ urlpatterns = [
      # "/"からTOPページへ移動
      path("", index_views.index, name="index"),
 
+     # HTTP500テスト用
+     path("test-500/",
+          healthcheck_views.test_server_error,
+          name="test_server_error"
+     ),
 ]
+
+# HTTP500が返ってきたときに共通例外ハンドラに投げる
+handler500 = "bbs.views.views.server_error"

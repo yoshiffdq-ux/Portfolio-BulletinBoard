@@ -32,7 +32,7 @@ def reply_post(request, thread_id):
         "login_user_name" : user_name,
     }
 
-    # 確認用DLGにrender（後で書き換える）
+    # 確認用DLGにrender
     return render(
         request, 
         "bbs/dialogs/reply_post_confirm.html",
@@ -60,40 +60,57 @@ def reply_post_register(request, thread_id):
     if not body.strip():
         return redirect("reply", thread_id=thread_id)
 
-    thread = Thread.objects.filter(
-        thread_id=thread_id,
-        is_deleted=False,
-    ).first()
+    # レス番号重複回避処理開始
+    try:
+        with transaction.atomic():
+            # 例外テスト
+            # raise Exception("例外発生")
 
-    if not thread:
-        return redirect("thread")
+            # 対象行ロックしてから処理開始
+            thread = Thread.objects.select_for_update().get(
+                thread_id=thread_id,
+            )
 
-    # 現在のレス番号、-number で降順 .first() で最初の値（最大値）を取得
-    reply_number = Reply.objects.filter(
-        thread=thread,
-        is_deleted=False,
-    ).order_by("-number").first()
+            # 対象スレッドIDの走査
+            thread = Thread.objects.filter(
+                thread_id=thread_id,
+                is_deleted=False,
+            ).first()
 
-    # レスが存在したら、その最大値 +1 でレス番号を加算していく
-    # 新規スレ投稿時のレス番号は絶対に1番目なので、登録時に number=1 処理をしている
-    # 故に else: latest_number=1 は不要
-    if reply_number:
-        latest_number = reply_number.number + 1
+            if not thread:
+                return redirect("thread")
 
-    # transaction
-    with transaction.atomic():
+            # ヒットしたスレッドの現在のレス番号を、-number で降順 .first() で最初の値（最大値）として取得
+            reply_number = Reply.objects.filter(
+                thread=thread,
+                is_deleted=False,
+            ).order_by("-number").first()
 
-        new_reply = Reply.objects.create(
-            thread=thread,
-            user=user,
-            number=latest_number,
-            body=body,
-            updated_dtm=timezone.now(),
-        )
+            # レスが存在したら、その最大値 +1 でレス番号を加算していく
+            # 新規スレ投稿時のレス番号は絶対に1番目なので、登録時に number=1 処理をしている
+            # 故に else: latest_number=1 は不要
+            if reply_number:
+                latest_number = reply_number.number + 1
 
-        # 更新日時に現在時刻をセット
-        thread.updated_dtm = timezone.now()
-        thread.save(update_fields=["updated_dtm"])
+            # 一通りの処理が終わったらCreate
+            new_reply = Reply.objects.create(
+                thread=thread,
+                user=user,
+                number=latest_number,
+                body=body,
+                updated_dtm=timezone.now(),
+            )
 
-        # ここでRenderするとreply.viewsをスルーしてセッション情報が消えるためRedirect
-        return redirect("reply", thread_id=thread_id)
+            # 更新日時に現在時刻をセット
+            thread.updated_dtm = timezone.now()
+            thread.save(update_fields=["updated_dtm"])
+        
+    except Exception:
+        return render(
+            request,
+            "bbs/dialogs/exception.html",
+            status=500
+            )
+
+    # ここでRenderするとreply.viewsをスルーしてセッション情報が消えるためRedirect
+    return redirect("reply", thread_id=thread_id)

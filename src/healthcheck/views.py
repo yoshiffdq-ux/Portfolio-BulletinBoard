@@ -31,3 +31,7 @@ def index(request):
     }
 
     return render(request, 'healthcheck/index.html', context)
+
+# HTTP500作動確認
+def test_server_error(request):
+    raise Exception("HTTP500ハンドラテスト")
