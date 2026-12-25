@@ -35,7 +35,7 @@ def thread_post(request):
             # それ以外の空エラーなどはエラーダイアログへ
             return redirect("thread_post_error")
 
-        # チェック済みの綺麗なデータ（cleaned_data）を確認画面へ渡す
+        # チェック済みのデータを確認画面へ渡す
         return render(
             request,
             "bbs/dialogs/thread_post_confirm.html",

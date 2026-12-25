@@ -43,7 +43,7 @@ class thread_post_form_in(forms.Form):
                 user=user,
                 title=self.cleaned_data["title"],
             )
-            
+    # 4. スレッド本文をレス番号1にする処理
             Reply.objects.create(
                 thread=new_thread,
                 user=user,
