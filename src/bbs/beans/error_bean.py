@@ -3,5 +3,5 @@ from dataclasses import dataclass
 
 @dataclass
 class ErrorBean:
-    message: str
-    exists: int
+    message: str = ""
+    exists: bool = False

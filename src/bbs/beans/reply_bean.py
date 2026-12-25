@@ -5,7 +5,7 @@ from .thread_bean import ThreadBean
 @dataclass
 class ReplyBean:
     id: str
+    number: int
     body: str
     name: str
-    thread: ThreadBean
     can_delete: bool
