@@ -5,4 +5,4 @@ from .user_bean import UserBean
 @dataclass
 class SessionBean:
     user: UserBean
-    session_flag: int
+    exists: int
