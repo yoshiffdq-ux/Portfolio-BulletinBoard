@@ -21,21 +21,14 @@
 
         <!-- スレッド情報 -->
         <div class="thread-info">
-            <h2>{{ thread.title }}</h2>
-            <p>投稿者：{{ thread.user.name }}</p>
-            <p>投稿日：{{ thread.created_dtm }}</p>
+            <h2>{{ form_out.thread.title }}</h2>
+            <p>投稿者：{{ form_out.thread.name }}</p>
+            <p>投稿日：{{ form_out.thread.updated_dtm }}</p>
         </div>
-
-        <!-- エラーメッセージがあるときだけ表示 -->
-        {% if messages %}
-        {% for message in messages %}
-        <p>{{ message }}</p>
-        {% endfor %}
-        {% endif %}
 
         <!-- レス一覧 -->
         <div class="reply-list">
-            {% for reply in replies %}
+            {% for reply in form_out.replies %}
 
             <div class="reply-item">
 
@@ -44,7 +37,7 @@
                 </p>
 
                 <p class="reply-user">
-                    投稿者：{{ reply.user.name }}
+                    投稿者：{{ reply.name }}
                 </p>
                 <div class="reply-content">
                     <p class="reply-body">
@@ -52,13 +45,13 @@
                     </p>
 
                     <!-- スレ主以外のレスに削除ボタンを表示 -->
-                    {% if reply.number != 1 %}
+                    {% if reply.can_delete == True %}
 
                     <!-- ボタンOnclickでダイアログを呼び出す
                              スレッド&レスIDごとに処理を行う -->
                     <button type="button" class="delete-btn" onclick="openReplyDeleteDialog(
-                                '{{ thread.thread_id }}',
-                                '{{ reply.reply_id }}'
+                                '{{ form_out.thread.id }}',
+                                '{{ reply.id }}'
                             )">
                         削除</button>
                     {% endif %}
@@ -72,12 +65,12 @@
             <h2>レス投稿</h2>
 
             <!-- ログインユーザーの判定と名前の自動入力 -->
-            {% if login_user %}
+            {% if form_out.session.exists == True %}
             <p class="login-user">
-                投稿者：{{ login_user.name}}
+                投稿者：{{ form_out.session.user.name }}
             </p>
 
-            <form action="{% url 'reply_post' thread.thread_id %}" method="post" novalidate>
+            <form action="{% url 'reply_post' form_out.thread.id %}" method="post" novalidate>
                 {% csrf_token %}
                 <!-- textareaの閉じタグ不良で
                          余計な空白がDefaultで入っていたのを修正 -->

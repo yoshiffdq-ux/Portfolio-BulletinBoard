@@ -24,7 +24,7 @@
             <nav class="side-menu">
 
                 <!-- ログインユーザーのみ投稿できる機能 -->
-                {% if user_id %}
+                {% if form_out.session.exists == True %}
                 <form action="{% url 'thread_post' %}" method="get">
                     <button>スレッドを投稿する</button>
                 </form>
@@ -35,7 +35,7 @@
         <main>
             <div class="thread-list" id="threadList">
 
-                {% for thread in threads %}
+                {% for thread in form_out.threads %}
                 <div class="thread-item">
 
                     <!-- レス一覧画面への遷移 -->
@@ -43,25 +43,25 @@
                       　　遷移スレッド先ではURLからIDを取り出す
                     -->
 
-                    <a href="/reply/{{ thread.thread_id }}" class="thread-title">
+                    <a href="/reply/{{ thread.id }}" class="thread-title">
                         {{ thread.title }}
                     </a>
 
                     <!-- 投稿者名 -->
-                    <span class="thread-user">{{ thread.user.name }}</span>
+                    <span class="thread-user">{{ thread.name }}</span>
 
                     <!-- 投稿日時 -->
-                    <span class="thread-date">{{ thread.created_dtm }}</span>
+                    <span class="thread-date">{{ thread.updated_dtm|date:"Y年m月d日 H時i分" }}</span>
 
+                    {% if form_out.error.error_flag == False and thread.can_delete == True %}
                     <!-- 削除ボタン -->
                     <!-- formタグなしでOK（type="button" を指定） -->
-                    <button type="button"
-                        onclick="openThreadDeleteDialog(
-                            '{{ thread.thread_id }}'
-                            )"
-                        class="delete-button">
+                    <button type="button" onclick="openThreadDeleteDialog(
+                            '{{ thread.id }}'
+                            )" class="delete-button">
                         削除
                     </button>
+                    {% endif %}
 
 
                 </div>
