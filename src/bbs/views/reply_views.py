@@ -10,7 +10,7 @@ from ..beans.user_bean import UserBean
 # スレッド・レス一覧表示
 def reply(request, thread_id):
 
-
+    request_thread_id = thread_id
     # ログインユーザーの確認
     user_id = request.session.get("user_id")
 
@@ -26,7 +26,7 @@ def reply(request, thread_id):
     ).filter(
         # テスト: Thread のUUIDベタ打ちで任意のデータ表示(後で消す)
         # thread_id="00000002-0000-4000-8000-000000000001"
-        thread_id=thread_id
+        thread_id = request_thread_id
     ).first()
 
     # スレッドID（thread）で検索してnumber順にORDER_BY
@@ -59,26 +59,30 @@ def reply(request, thread_id):
                 and login_user.user_uuid == thread.user_id
             )
         )
+        if replies is not None:
+            form_out.replies = [
+                ReplyBean(
+                    id=reply.reply_id,
+                    number=reply.number,
+                    body=reply.body,
+                    name=reply.user.name,
+                    can_delete=(
+                        login_user is not None
+                        and login_user.user_uuid == reply.user_id
+                        and reply.number != 1
+                    )
+                )
+                for reply in replies
+            ]
+        else:
+            form_out.error.message = "レス情報を取得できませんでした。"
+            form_out.error.exists = True
     else:
-        form_out.error = ErrorBean(
-            message="スレッド情報を取得できませんでした。",
-            exists=True
-    )
+        form_out.error.message = "スレッド情報を取得できませんでした。"
+        form_out.error.exists = True
 
-    form_out.replies = [
-        ReplyBean(
-            id=reply.reply_id,
-            number=reply.number,
-            body=reply.body,
-            name=reply.user.name,
-            can_delete=(
-                login_user is not None
-                and login_user.user_uuid == reply.user_id
-                and reply.number != 1
-            )
-        )
-        for reply in replies
-    ]
+
+
 
     # contextに入れてまとめて渡す
     context = {

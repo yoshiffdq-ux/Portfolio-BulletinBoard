@@ -64,7 +64,7 @@ def thread(request):
         ]
     else:
         form_out.error.message = "スレッド情報を取得できませんでした。"
-        form_out.error.error_flag = True
+        form_out.error.exists=True
 
     # contextに入れてまとめて渡す
     context = {
