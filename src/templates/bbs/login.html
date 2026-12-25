@@ -25,14 +25,36 @@
 
             <!-- DjangoのCSRF対策なるものらしい -->
             {% csrf_token %}
+
+            <!-- エラーメッセージがあれば表示する -->
+            {% if login_form_out.error.error_flag %}
+                <p class="error-message">{{ form_out.error.message }}</p>
+            {% endif %}
+
             <div class="form-group">
-                <label for="id">ID</lable>
-                    <input type="text" id="id" name="id" maxlength="25" required>
+                {{ login_form_in.user_id.label_tag }}
+                {{ login_form_in.user_id }}
+
+                <!-- 入力されたIDのバリデーションチェック -->
+                {% if login_form_in.user_id.errors %}
+                    {% for error in login_form_in.user_id.errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
             </div>
+
             <div class="form-group">
-                <label for="pass">パスワード</label>
-                <input type="password" id="pass" name="pass" maxlength="64" required>
+                {{ login_form_in.password.label_tag }}
+                {{ login_form_in.password }}
+
+                <!-- 入力されたパスワードのバリデーションチェック -->
+                {% if login_form_in.password.errors %}
+                    {% for error in login_form_in.password.errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
             </div>
+
             <button type="submit">ログイン</button>
         </form>
     </div>
