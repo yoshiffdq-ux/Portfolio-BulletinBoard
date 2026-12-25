@@ -4,5 +4,5 @@ from .user_bean import UserBean
 
 @dataclass
 class SessionBean:
-    user: UserBean
-    exists: int
+    user: UserBean | None = None
+    exists: bool = False

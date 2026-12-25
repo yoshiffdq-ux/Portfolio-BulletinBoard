@@ -6,6 +6,6 @@ from ..beans.error_bean import ErrorBean
 @dataclass
 class ThreadPostConfirmFormOut:
     title: str
-    content: str
+    body: str
     session: SessionBean
     error: ErrorBean
