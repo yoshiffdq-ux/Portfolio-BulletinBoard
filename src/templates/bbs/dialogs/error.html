@@ -1,7 +1,7 @@
 <!-- エラーダイアログ -->
 <dialog id="error-dialog">
 	<div class="drag-handle" id="dragHandle">
-		<p style="color: #f70404;">{{error}}</p>
+		<p style="color: #f70404;">{{ form_out.error.message }}</p>
 		<center>
 			<button id="error-close-Btn" type="button"
 				onclick="document.getElementById('error-dialog').close()">OK</button>
@@ -15,7 +15,7 @@
 	const errorDialog = document.getElementById('error-dialog'); // 呼び出すページのダイアログ名
 	const errorCloseBtn = document.getElementById('error-close-Btn'); // ダイアログを閉じるボタンの名称
 	// エラーメッセージが入力されていたらダイアログを表示する。
-	if ("{{ error }}" !== "") {
+	if ("{{ form_out.error.exists }}" === "True") {
 
 		// モーダルとして開く
 		errorDialog.showModal();
