@@ -4,8 +4,8 @@ from datetime import datetime
 
 @dataclass
 class ThreadBean:
-    thread_id: str
+    id: str
     title: str
-    user_name: str
+    name: str
     updated_dtm: datetime
     can_delete: bool
