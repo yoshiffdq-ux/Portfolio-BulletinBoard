@@ -4,8 +4,8 @@ from .thread_bean import ThreadBean
 
 @dataclass
 class ReplyBean:
-    reply_id: str
-    content: str
-    user_name: str
+    id: str
+    body: str
+    name: str
     thread: ThreadBean
     can_delete: bool
